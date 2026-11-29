@@ -1,14 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import WorkCard from '../components/WorkCard.astro';
-import ArtImage from '../components/ArtImage.astro';
+import SectionHead from '../components/SectionHead.astro';
+import WorkEntry from '../components/WorkEntry.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 
 // The portfolio page. Entries live as markdown files in src/content/work/
-// and are grouped into the same two areas the Home page introduces.
-// Within each area, completed work sorts above in-progress work, then by
-// `order`. Each card carries the entry's id as an anchor so older
-// /work/#id links still land on the right entry.
+// and are grouped into two areas. Within each area, completed work sorts
+// above in-progress work, then by `order`. Images alternate sides (right,
+// left, right) within each group. Each entry carries its id as an anchor
+// so older /work/#id links still land on it.
 
 const entries = await getCollection('work');
 
@@ -43,10 +44,10 @@ const sections = [
   title="Selected Work | Erin Ankeny"
   description="Explore projects spanning enterprise MarTech delivery, startup operations, organizational transformation, website development, and small business marketing."
 >
-  <header class="page-intro">
+  <header class="wrap grid page-intro">
     <div class="intro-text">
       <h1>Work</h1>
-      <p>
+      <p class="lede">
         My career has included leading enterprise technology initiatives,
         helping startups build and grow, improving how teams operate, and
         creating websites and marketing programs for small businesses.
@@ -57,120 +58,100 @@ const sections = [
         building digital experiences.
       </p>
     </div>
-    <div class="intro-art">
-      <ArtImage
+    <figure class="intro-photo">
+      <img
         src="/images/art/hero-work.webp"
+        srcset="/images/art/hero-work-800.webp 800w, /images/art/hero-work.webp 1184w"
+        sizes="(min-width: 1024px) 580px, 100vw"
         alt="Erin Ankeny leading a planning session in front of a wall of sticky notes"
-        width={1184}
-        height={666}
+        width="1184"
+        height="666"
         loading="eager"
-        sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+        decoding="async"
+        fetchpriority="high"
       />
-    </div>
+    </figure>
   </header>
 
-  <div class="content">
+  {sections.map((section) => (
+    <section class="band wrap" id={section.id} aria-labelledby={`${section.id}-heading`}>
+      <SectionHead id={`${section.id}-heading`} title={section.title} />
+      <p class="area-intro">{section.intro}</p>
+      <div class="entries">
+        {section.entries.map((entry, index) => (
+          <WorkEntry
+            id={entry.id}
+            title={entry.data.title}
+            kind={entry.data.kind}
+            summary={entry.data.summary}
+            years={entry.data.years}
+            status={entry.data.status}
+            caseStudy={entry.data.caseStudy}
+            link={entry.data.link}
+            image={entry.data.image}
+            imageAlt={entry.data.imageAlt}
+            imageWidth={entry.data.imageWidth}
+            imageHeight={entry.data.imageHeight}
+            imageType={entry.data.imageType}
+            stat={entry.data.stat}
+            flip={index % 2 === 1}
+          />
+        ))}
+      </div>
+    </section>
+  ))}
 
-    {sections.map((section) => (
-      <section class="area" id={section.id} aria-labelledby={`${section.id}-heading`}>
-        <h2 id={`${section.id}-heading`}>{section.title}</h2>
-        <p class="area-intro">{section.intro}</p>
-        <div class="cards">
-          {section.entries.map((entry) => (
-            <WorkCard
-              id={entry.id}
-              title={entry.data.title}
-              kind={entry.data.kind}
-              summary={entry.data.summary}
-              years={entry.data.years}
-              status={entry.data.status}
-              caseStudy={entry.data.caseStudy}
-              category={entry.data.category}
-              image={entry.data.image}
-              imageAlt={entry.data.imageAlt}
-          imageWidth={entry.data.imageWidth}
-          imageHeight={entry.data.imageHeight}
-            />
-          ))}
-        </div>
-      </section>
-    ))}
-
-    <p class="also">
-      I also build and maintain smaller sites, including{' '}
-      <a href="https://blbrenovations.com">blbrenovations.com</a>.
-    </p>
-  </div>
+  <ClosingBand />
 </Base>
 
 <style>
-  /* Intro spans the full canvas so the artwork can sit beside the text. */
   .page-intro {
-    padding-block-start: var(--space-48);
-    display: grid;
-    gap: var(--space-32);
+    padding-block: var(--space-64) 0;
     align-items: center;
   }
 
-  .page-intro p {
+  .intro-text p {
     margin-top: var(--space-16);
-    font-size: var(--size-subhead);
-    color: var(--muted);
+    color: var(--gray-dark);
   }
 
-  .page-intro p + p {
-    font-size: var(--size-body);
+  .intro-text .lede {
+    margin-top: var(--space-24);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--ink);
   }
 
-  .intro-art img {
-    border-radius: var(--radius-card);
-  }
-
-  .area {
-    margin-top: var(--section-gap);
-    padding-top: var(--space-48);
-    border-top: 1px solid var(--border);
-  }
-
-  .area-intro {
-    margin-top: var(--space-12);
-    color: var(--muted);
-  }
-
-  .cards {
-    display: grid;
-    gap: var(--space-16);
+  .intro-photo {
     margin-top: var(--space-32);
   }
 
-  .also {
-    margin-top: var(--section-gap);
-    padding-top: var(--space-32);
-    border-top: 1px solid var(--border);
-    font-size: var(--size-small);
-    color: var(--muted);
+  .intro-photo img {
+    width: 100%;
+    height: auto;
   }
 
-  @media (min-width: 768px) {
-    .page-intro {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-48);
-    }
+  .area-intro {
+    margin-top: var(--space-16);
+    color: var(--gray-dark);
+  }
 
-    .cards {
-      grid-template-columns: 1fr 1fr;
-    }
+  .entries {
+    margin-top: var(--space-32);
   }
 
   @media (min-width: 1024px) {
     .page-intro {
-      padding-block-start: var(--space-64);
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      gap: var(--space-64);
+      padding-top: var(--space-96);
     }
 
-    .area {
-      padding-top: var(--space-64);
+    .intro-text {
+      grid-column: 1 / span 6;
+    }
+
+    .intro-photo {
+      grid-column: 7 / span 6;
+      margin-top: 0;
     }
   }
 </style>

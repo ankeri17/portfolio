@@ -1,11 +1,15 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
 // One component for every piece of artwork on the site: hero and section
 // illustrations, work card images, and case study images. It renders a
 // plain <img> with intrinsic width and height so nothing shifts on load.
 //
-// Artwork in /images/art/ ships as WebP at two widths (name.webp up to
-// 1600 wide, name-800.webp for small screens); for those the component
-// adds a srcset. Any other image path is used as is.
+// Images can ship as WebP at two widths (name.webp at full size and
+// name-800.webp for small screens). When the -800 copy exists in public/,
+// the component adds a srcset; otherwise the path is used as is, so a new
+// screenshot works without a second file.
 //
 // `fit` decides what happens when the frame's aspect ratio differs from
 // the image's. 'natural' (default) lets the image set its own height, so
@@ -37,8 +41,9 @@ const {
   class: className,
 } = Astro.props;
 
-const art = /^\/images\/art\/([^/]+)\.webp$/.exec(src);
-const srcset = art ? `/images/art/${art[1]}-800.webp 800w, ${src} ${width}w` : undefined;
+const small = src.replace(/\.webp$/, '-800.webp');
+const hasSmall = small !== src && existsSync(join(process.cwd(), 'public', small));
+const srcset = hasSmall ? `${small} 800w, ${src} ${width}w` : undefined;
 ---
 
 <img

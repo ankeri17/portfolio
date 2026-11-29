@@ -1,57 +1,24 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import WorkCard from '../components/WorkCard.astro';
-import ArtImage from '../components/ArtImage.astro';
+import SectionHead from '../components/SectionHead.astro';
+import WorkEntry from '../components/WorkEntry.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 
-// Home: type-only hero, the two areas of work, three featured case studies, how I
-// work, and a closing call to action. Featured entries come from the
-// `featured` flag in src/content/work/, sorted by `order`. Only completed
-// work is featured here; in-progress entries stay on the Work page.
+// Home, top to bottom: a dark hero band with the headshot and the stat row
+// (01), selected work (02), how I work (03), and a dark closing band. That
+// is the page's two dark bands. Featured entries come from the `featured`
+// flag in src/content/work/, sorted by `featuredOrder`.
 const featured = (
   await getCollection('work', (entry) => entry.data.featured && entry.data.status === 'complete')
-).sort((a, b) => a.data.order - b.data.order);
+).sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99));
 
-// Each area carries its own artwork (docs/IMAGE_MANIFEST.md). The images
-// are decorative here, the headings carry the meaning, so alt is empty.
-const areas = [
-  {
-    id: 'programs',
-    title: 'Programs and operations',
-    image: '/images/art/hero-operations.webp',
-    imageWidth: 1600,
-    imageHeight: 900,
-    body: 'I lead cross-functional programs, strengthen operations, and help teams navigate complex change. My experience includes enterprise technology delivery, MarTech and data governance, startup leadership, and organizational transformation.',
-    link: 'See the programs and operations work',
-  },
-  {
-    id: 'websites',
-    title: 'Websites and marketing',
-    image: '/images/art/small-business-websites.webp',
-    imageWidth: 1448,
-    imageHeight: 1086,
-    body: 'I design and build websites and help small businesses create a stronger digital presence. I bring experience in marketing, operations, and business ownership to projects that need practical solutions and ongoing support.',
-    link: 'See the websites and marketing work',
-  },
-];
-
-const principles = [
-  {
-    title: 'See the whole system',
-    body: 'Understand the relationships, dependencies, and constraints affecting the work before deciding what to change.',
-  },
-  {
-    title: 'Clarify ownership and decisions',
-    body: 'Establish priorities, responsibilities, and clear paths for making decisions, so work does not stall waiting for someone to call it.',
-  },
-  {
-    title: 'Build processes that last',
-    body: 'Create practical operating structures that support delivery without unnecessary overhead, and that a team will keep using.',
-  },
-  {
-    title: 'Connect people and perspectives',
-    body: 'Bring business, technical, customer, and leadership perspectives into productive alignment.',
-  },
+// Facts only, each traceable to a work entry or Erin's background brief.
+const stats = [
+  { value: '20+', label: 'years leading programs and operations' },
+  { value: '100+', label: 'digital properties brought under tag and consent governance at MEDAL' },
+  { value: '1st', label: 'employee at Sentinel Insights, later executive vice president' },
+  { value: '2007', label: 'the year ShopHappens launched; still running' },
 ];
 ---
 
@@ -59,60 +26,57 @@ const principles = [
   title="Erin Ankeny | Program & Operations Leadership"
   description="Erin Ankeny is a technology program and operations leader with 20+ years of experience across enterprise technology, startups, organizational change, and digital operations."
 >
-  <section class="hero hero-reveal">
-    <div class="hero-text">
-      <h1>Making complex work easier to move forward.</h1>
-      <div class="hero-rule"></div>
-      <p class="lede">
-        I lead complex programs, build operations, and bring technical and
-        business teams together to turn priorities into progress.
-      </p>
-      <p class="lede-small">
-        My experience spans more than 20 years across enterprise technology,
-        startups, organizational change, and digital operations.
-      </p>
-      <p class="actions">
-        <a class="button-primary" href="/work/">Explore my work</a>
-        <a class="button-secondary" href="/contact/">Get in touch</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="areas" aria-labelledby="what-i-do">
-    <div class="content">
-      <h2 id="what-i-do">What I do</h2>
-      <p class="areas-intro">
-        My work spans enterprise leadership and hands-on digital projects.
-        Both draw on the same strengths: understanding how the pieces fit
-        together, creating clarity, and making things work better.
-      </p>
-      <div class="area-list">
-        {areas.map((area) => (
-          <div class="area">
-            <div class="area-art">
-              <ArtImage
-                src={area.image}
-                alt=""
-                width={area.imageWidth}
-                height={area.imageHeight}
-                fit="cover"
-                sizes="(min-width: 768px) 320px, 100vw"
-              />
-            </div>
-            <h3>{area.title}</h3>
-            <p>{area.body}</p>
-            <p><a href={`/work/#${area.id}`}>{area.link}</a></p>
-          </div>
-        ))}
+  <div class="band-dark hero-band">
+    <section class="wrap grid hero" aria-labelledby="hero-heading">
+      <div class="hero-text">
+        <p class="eyebrow">Program and operations leader, Columbia, Maryland</p>
+        <!-- TODO(Erin): the visual spec asks for a new headline drafted by
+             you from your throughline (its example: "I get people with
+             different goals speaking the same language."). Until you send
+             your wording, this is the headline you approved in October. -->
+        <h1 id="hero-heading">Making complex work easier to move forward.</h1>
+        <p class="lede">
+          More than 20 years across enterprise technology, startups, and
+          small business.
+        </p>
+        <p class="actions">
+          <a class="button-primary" href="/work/">See the work</a>
+          <a class="link-arrow" href="/contact/">Get in touch</a>
+        </p>
       </div>
-    </div>
-  </section>
+      <figure class="headshot">
+        <img
+          src="/images/headshot-hero.webp"
+          srcset="/images/headshot-hero-400.webp 400w, /images/headshot-hero.webp 800w"
+          sizes="360px"
+          alt="Erin Ankeny, smiling, wearing tortoiseshell glasses and a navy sweater"
+          width="800"
+          height="1000"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
+    </section>
 
-  <section class="featured content" aria-labelledby="selected-work">
-    <h2 id="selected-work">Selected work</h2>
-    <div class="cards">
-      {featured.map((entry, index) => (
-        <WorkCard
+    <section class="wrap stats-section" aria-labelledby="glance">
+      <SectionHead id="glance" number="01" title="At a glance" />
+      <ul class="stats">
+        {stats.map((stat) => (
+          <li>
+            <span class="stat-value tabular">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="band wrap" aria-labelledby="selected-work">
+    <SectionHead id="selected-work" number="02" title="Selected work" />
+    <div class="entries">
+      {featured.map((entry) => (
+        <WorkEntry
           id={entry.id}
           title={entry.data.title}
           kind={entry.data.kind}
@@ -120,235 +84,164 @@ const principles = [
           years={entry.data.years}
           status={entry.data.status}
           caseStudy={entry.data.caseStudy}
-          category={entry.data.category}
+          link={entry.data.link}
           image={entry.data.image}
           imageAlt={entry.data.imageAlt}
           imageWidth={entry.data.imageWidth}
           imageHeight={entry.data.imageHeight}
-          wide={index === 0}
+          imageType={entry.data.imageType}
+          stat={entry.data.stat}
         />
       ))}
     </div>
-    <p><a href="/work/">See all the work</a></p>
+    <p class="all-work"><a class="link-arrow" href="/work/">All the work</a></p>
   </section>
 
-  <section class="how content" aria-labelledby="how-i-work">
-    <h2 id="how-i-work">How I work</h2>
-    <dl class="principles">
-      {principles.map((item) => (
-        <div class="principle">
-          <dt>{item.title}</dt>
-          <dd>{item.body}</dd>
-        </div>
-      ))}
-    </dl>
+  <section class="band wrap how" aria-labelledby="how-i-work">
+    <SectionHead id="how-i-work" number="03" title="How I work" />
+    <div class="grid">
+      <div class="col-text">
+        <!-- TODO(Erin): one short story, five to seven sentences, in your
+             own words: a project that had stalled and what you did to get
+             it moving. Optionally, a pull quote from a colleague, used with
+             their permission. Replace this whole block when it's ready. -->
+        <p class="todo">
+          <strong>TODO(Erin):</strong> a short story, five to seven sentences,
+          about a project that had stalled and what you did to get it moving.
+          Optional: a pull quote from a colleague, with their permission.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <section class="closing">
-    <div class="closing-art">
-      <ArtImage
-        src="/images/art/services.webp"
-        alt=""
-        width={1448}
-        height={1086}
-        sizes="(min-width: 1024px) 400px, (min-width: 768px) 40vw, 100vw"
-      />
-    </div>
-    <div class="closing-text">
-      <p>
-        Whether you're navigating a complex initiative, strengthening
-        operations, or building something new, I'd be glad to connect.
-      </p>
-      <p><a class="button-primary" href="/contact/">Start a conversation</a></p>
-    </div>
-  </section>
+  <ClosingBand />
 </Base>
 
 <style>
-  /* Type-only hero on the full canvas. No artwork here, so the first
-     image a visitor meets is the What I do art below. The headline is
-     capped so it always breaks into two balanced lines. */
+  .hero-band {
+    padding-block: var(--space-64);
+  }
+
   .hero {
-    padding-block-start: var(--space-64);
+    align-items: center;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: var(--space-24);
   }
 
   .hero h1 {
     font-size: var(--size-hero);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    max-width: 14em;
-    text-wrap: balance;
+    line-height: 1.05;
+    max-width: 13em;
   }
 
-  .hero-rule {
-    width: 52px;
-    height: 3px;
-    background: var(--gold);
+  .lede {
     margin-top: var(--space-24);
-  }
-
-  .hero .lede {
-    margin-top: var(--space-24);
-    font-size: var(--size-subhead);
+    font-size: 1.25rem;
     line-height: 1.5;
-    max-width: 36rem;
+    color: var(--rule);
   }
 
-  .hero .lede-small {
-    margin-top: var(--space-12);
-    color: var(--muted);
-    max-width: 36rem;
-  }
-
-  .hero .actions {
+  .actions {
     margin-top: var(--space-32);
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-12) var(--space-16);
     align-items: center;
+    gap: var(--space-16) var(--space-32);
   }
 
-  /* Full-bleed tinted band. The negative margins stretch the section to
-     the viewport edges; the inner .content column stays aligned. */
-  .areas {
-    margin-top: var(--section-gap);
-    margin-inline: calc(50% - 50vw);
-    background: var(--panel);
-    padding-block: var(--space-48);
-    padding-inline: var(--gutter);
+  /* 4:5 portrait, square corners, no border. A 2px gold rule sits 12px
+     behind its left edge. */
+  .headshot {
+    position: relative;
+    margin: var(--space-48) 0 0 var(--space-12);
+    width: min(100% - var(--space-12), 360px);
   }
 
-  .areas-intro {
-    margin-top: var(--space-12);
-    color: var(--muted);
+  .headshot::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 12px;
+    bottom: -12px;
+    width: 2px;
+    background: var(--gold);
   }
 
-  .area-list {
+  .headshot img {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .stats-section {
+    margin-top: var(--space-96);
+  }
+
+  .stats {
+    list-style: none;
+    padding: 0;
     margin-top: var(--space-32);
     display: grid;
-    gap: var(--space-24);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-32) var(--gutter);
   }
 
-  .area {
-    padding-top: var(--space-24);
-    border-top: 1px solid var(--border);
+  .stats li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--gray-dark);
   }
 
-  /* Both area images crop to the same wide frame so the two columns line
-     up; the compositions are centered so the crop is safe. */
-  .area-art {
-    aspect-ratio: 3 / 2;
-    border-radius: var(--radius-card);
-    overflow: hidden;
-    margin-bottom: var(--space-16);
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--size-stat);
+    line-height: 1;
+    color: var(--gold);
   }
 
-  .area p {
-    margin-top: var(--space-8);
-  }
-
-  .area p + p {
-    margin-top: var(--space-12);
+  .stat-label {
     font-size: var(--size-small);
     font-weight: 500;
-  }
-
-  .featured,
-  .how,
-  .closing {
-    margin-top: var(--section-gap);
-  }
-
-  .featured .cards {
-    display: grid;
-    gap: var(--space-16);
-    margin-top: var(--space-24);
-  }
-
-  .featured .cards + p {
-    margin-top: var(--space-24);
-  }
-
-  .principles {
-    margin-top: var(--space-24);
-    display: grid;
-    gap: var(--space-24);
-  }
-
-  .principle {
-    padding-top: var(--space-16);
-    border-top: 1px solid var(--border);
-  }
-
-  .principle dt {
-    font-size: var(--size-subhead);
-    font-weight: 500;
     line-height: 1.4;
+    color: var(--rule);
+    max-width: 24ch;
   }
 
-  .principle dd {
-    margin-top: var(--space-8);
-    color: var(--muted);
-    max-width: 60ch;
-  }
-
-  .closing {
-    display: grid;
-    gap: var(--space-32);
-    align-items: center;
-  }
-
-  .closing-art img {
-    border-radius: var(--radius-card);
-  }
-
-  .closing-text p:first-child {
-    font-family: var(--font-display);
-    font-size: var(--size-heading);
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-
-  .closing-text p + p {
+  .entries {
     margin-top: var(--space-32);
   }
 
-  @media (min-width: 768px) {
-    .hero {
-      padding-block-start: var(--space-96);
-    }
+  .all-work {
+    margin-top: var(--space-32);
+  }
 
-    .closing {
-      grid-template-columns: 2fr 3fr;
-      gap: var(--space-48);
-    }
-
-    .area-list {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-32);
-    }
-
-    .featured .cards {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .featured .cards > :global(.work-card.wide) {
-      grid-column: 1 / -1;
-    }
-
-    .principles {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-32);
-    }
+  .how .grid {
+    margin-top: var(--space-32);
   }
 
   @media (min-width: 1024px) {
-    .hero {
-      padding-block-start: var(--space-128);
+    .hero-band {
+      padding-block: var(--space-96);
     }
 
-    .areas {
-      padding-block: var(--space-64);
+    .hero-text {
+      grid-column: 1 / span 7;
+    }
+
+    .headshot {
+      grid-column: 9 / span 4;
+      justify-self: end;
+      width: 360px;
+      margin: 0;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

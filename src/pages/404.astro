@@ -6,9 +6,9 @@ import Base from '../layouts/Base.astro';
   title="Page not found | Erin Ankeny"
   description="That page doesn't exist."
 >
-  <div class="content">
-    <header class="page-intro">
-      <p class="eyebrow">404</p>
+  <div class="wrap grid">
+    <header class="page-intro col-text">
+      <p class="eyebrow eyebrow-num">404</p>
       <h1>That page doesn't exist</h1>
       <p>
         The link may be old, or the address mistyped. The{' '}
@@ -20,22 +20,24 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-  .page-intro {
-    padding-block-start: var(--space-48);
+  .grid {
+    padding-block: var(--space-64) var(--section-pad);
   }
 
   .page-intro .eyebrow {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-16);
   }
 
   .page-intro p:not(.eyebrow) {
-    margin-top: var(--space-16);
-    color: var(--muted);
+    margin-top: var(--space-24);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--gray-dark);
   }
 
   @media (min-width: 1024px) {
-    .page-intro {
-      padding-block-start: var(--space-64);
+    .grid {
+      padding-top: var(--space-96);
     }
   }
 </style>

@@ -1,0 +1,28 @@
+---
+// Every H2 on the site goes through this component: the connector rule,
+// an optional eyebrow (a section number such as 01 on Home, or a short
+// label), then the heading. Numbers are red on light, gold on dark bands.
+import Connector from './Connector.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  number?: string;
+  eyebrow?: string;
+}
+
+const { id, title, number, eyebrow } = Astro.props;
+---
+
+<div class="section-head">
+  <Connector />
+  {number && <p class="eyebrow eyebrow-num">{number}</p>}
+  {!number && eyebrow && <p class="eyebrow eyebrow-red">{eyebrow}</p>}
+  <h2 id={id}>{title}</h2>
+</div>
+
+<style>
+  .eyebrow {
+    margin-bottom: var(--space-12);
+  }
+</style>

@@ -1,90 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
-import Marginalia from '../components/Marginalia.astro';
-import ArtImage from '../components/ArtImage.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ClosingBand from '../components/ClosingBand.astro';
 
 // About: a short professional introduction, how she approaches the work,
 // a scannable career timeline, education, and a note on technology and AI.
 // Facts come from Erin's verified background brief (October 2026). Nothing
 // unverified appears (BRAND.md section 12).
 
+// Two ways of working, each with an example drawn from the case studies,
+// so the claim comes with proof.
 const approach = [
   {
-    title: 'Systems thinking',
-    body: 'Most problems that look like a late deliverable are really about how the pieces fit together. I look for the structure underneath before I touch the surface.',
+    title: 'Make the work and the decisions visible',
+    body: 'At MEDAL, I kept two engineering teams\' queues visible and prioritized, so stakeholders could see what was in flight and what was waiting, and the engineers could finish work without constant interruption.',
   },
   {
-    title: 'Collaborative leadership',
-    body: 'I lead by making the work visible and the decisions explicit, so people across engineering, marketing, customers, and leadership can contribute from where they sit.',
-  },
-  {
-    title: 'Transparency and good judgment',
-    body: 'I say what I know, early, including the bad news. When the right call is not obvious, I weigh the tradeoffs openly and own the decision.',
-  },
-  {
-    title: 'Practical execution',
-    body: 'Plans and process only matter if the work ships. I stay close enough to the day-to-day to know what is actually happening, and I do the work myself when that is what the moment needs.',
+    title: 'Do the work when the moment needs it',
+    body: 'At Sentinel Insights, that meant building the pitch decks and market-sizing models and writing the sales enablement materials myself, not only coordinating them.',
   },
 ];
 
-// Career timeline, most prominent first. Dates and titles are from Erin's
+// Career timeline, most prominent first. Years only, shown as red tabular
+// numerals; month-level dates live in the case studies. Dates and titles are from Erin's
 // verified background (October 2026). Overlapping roles are shown as they
 // were; consulting ran alongside Sentinel Insights for most of those years.
 const timeline = [
   {
-    years: 'July 2026 to present',
+    years: '2026 to present',
     title: 'Technical program manager',
     org: 'Red Hat',
     note: 'Current role.',
   },
   {
-    years: 'July 2021 to June 2026',
+    years: '2021 to 2026',
     title: 'Founding team member and executive vice president',
     org: 'Sentinel Insights',
     note: 'First employee of a B2B SaaS company focused on MarTech data quality, consent validation, and real-user monitoring. Strategic advisor to three CEOs.',
     link: '/work/sentinel-insights/',
   },
   {
-    years: 'August 2021 to March 2025',
+    years: '2021 to 2025',
     title: 'Principal consultant',
     org: 'Project 3 Consulting',
     note: 'Program and project management, agile and digital transformation, marketing technology, web development, and process improvement. Engagements included enterprise agile coaching for a digital marketing technology program at Bayer Crop Science.',
   },
   {
-    years: 'January 2024 to April 2025',
+    years: '2024 to 2025',
     title: 'Agile coach, marketing operations transformation',
     org: 'Humana',
     note: 'Supported the launch of four new agile pods and coached ten more, along with product owners, Scrum Masters, and leaders. Built communities of practice, playbooks, and working agreements, and delivered training that reached more than 150 people.',
   },
   {
-    years: 'June 2021 to August 2021',
+    years: '2021',
     title: 'Senior IT program manager',
     org: 'Charles Schwab',
     note: 'Tag management and data architecture across the combined TD Ameritrade and Schwab digital properties.',
     link: '/work/td-ameritrade-schwab/',
   },
   {
-    years: 'July 2018 to June 2021',
+    years: '2018 to 2021',
     title: 'Senior enterprise and technical project manager',
     org: 'TD Ameritrade',
     note: 'MarTech Enablement and Data Architecture Lab. Coordinated two engineering delivery teams through the Schwab merger.',
     link: '/work/td-ameritrade-schwab/',
   },
   {
-    years: 'January 2017 to September 2024',
+    years: '2017 to 2024',
     title: 'Marketing consultant',
     org: 'Inside Out Home Inspector',
     note: 'Branding, social media, and marketing strategy for a family-owned home inspection business.',
     link: '/work/inside-out-home-inspector/',
   },
   {
-    years: 'July 2017 to July 2018',
+    years: '2017 to 2018',
     title: 'Senior technical writer',
     org: 'Oracle',
     note: 'Global product documentation for Oracle Hospitality, working with cross-functional scrum teams. Led the Maryland Oracle Women\'s Leadership group.',
   },
   {
-    years: 'January 2012 to June 2016',
+    years: '2012 to 2016',
     title: 'Director of client services, then executive vice president',
     org: 'Gloto',
     note: 'Director of client services and project manager from January 2012, then executive vice president and operations manager from May 2014. Custom web and mobile products for national brands.',
@@ -97,7 +92,7 @@ const timeline = [
     note: 'Senior technical writer, editor, and trainer at Raytheon Solipsys from July 2006 to March 2011, then publications specialist at Xerox/ACS. Before that, customer support and operations roles at Verizon Business and Capital One.',
   },
   {
-    years: 'Since 2007',
+    years: '2007 to present',
     title: 'Founder and operator',
     org: 'ShopHappens.com',
     note: 'An affiliate content site, built and run end to end.',
@@ -168,401 +163,334 @@ const community = [
   title="About Erin Ankeny | Experience & Approach"
   description="Learn about Erin Ankeny's experience in enterprise program management, startup executive leadership, agile transformation, and digital business."
 >
-  <div class="content">
-    <header class="page-intro">
+  <header class="wrap grid page-intro">
+    <div class="intro-text">
       <h1>About</h1>
-      <figure class="headshot">
-        <img
-          src="/images/headshot.webp"
-          srcset="/images/headshot-420.webp 420w, /images/headshot.webp 700w"
-          sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 100vw"
-          alt="Erin Ankeny, smiling, wearing tortoiseshell glasses and a navy sweater"
-          width="700"
-          height="1000"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </figure>
-      <p>
+      <p class="lede">
         I've spent more than 20 years working at the intersection of
         technology, business, and people. My career has taken me from
         technical writing to enterprise program management and executive
         startup leadership, with a consistent focus on making complex work
         understandable and manageable.
       </p>
-    </header>
+    </div>
+    <figure class="intro-photo">
+      <img
+        src="/images/work/planning-session.webp"
+        srcset="/images/work/planning-session-800.webp 800w, /images/work/planning-session.webp 1000w"
+        sizes="(min-width: 1024px) 580px, 100vw"
+        alt="Erin Ankeny presenting to colleagues in front of a wall of sticky notes"
+        width="1000"
+        height="667"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </figure>
+  </header>
 
-    <section aria-labelledby="intro-heading">
-      <h2 id="intro-heading">What I do</h2>
-      <p>
-        I lead programs and operations in environments where priorities
-        compete, teams depend on one another, and the path forward isn't
-        always obvious.
-      </p>
-      <p>
-        I've coordinated enterprise MarTech initiatives through a major
-        corporate merger, helped build a SaaS startup as its first employee,
-        supported organizational transformation through agile coaching, and
-        led client services and operations for a technology startup working
-        with national brands.
-      </p>
-      <p>
-        Those experiences have shaped how I work. I connect the broader
-        business context to the practical decisions teams make every day. I
-        help people understand what matters, establish ownership, and build
-        the structure needed to deliver.
-      </p>
-      <p>
-        I also design websites and support marketing for small businesses.
-        Having managed marketing for a family-owned home inspection company
-        and worked in real estate since 2016, including{' '}
-        <a href="https://realtyconnect.net/site/erin-ankeny/">relocation referrals</a>{' '}
-        today, I understand many of the practical challenges small business
-        owners face.
-      </p>
-    </section>
-
-    <section aria-labelledby="approach-heading" class="approach-section">
-      <div class="approach-text">
-        <h2 id="approach-heading">How I approach the work</h2>
-        <dl class="approach">
-          {approach.map((item) => (
-            <div class="approach-item">
-              <dt>{item.title}</dt>
-              <dd>{item.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div class="approach-art">
-        <ArtImage
-          src="/images/art/about.webp"
-          alt=""
-          width={1122}
-          height={1402}
-          sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 100vw"
-        />
-      </div>
-    </section>
-
-    <section aria-labelledby="highlights-heading">
-      <h2 id="highlights-heading">Career highlights</h2>
-      <div class="annotated">
-        <Marginalia>
-          Same job, different titles: technical writer, program manager,
-          operations lead.
-        </Marginalia>
+  <section class="band wrap" aria-labelledby="intro-heading">
+    <SectionHead id="intro-heading" title="What I do" />
+    <div class="grid">
+      <div class="col-text prose">
         <p>
-          I started as a technical writer, turning what engineers build into
-          something the rest of the world can understand. Everything since,
-          from program leadership to running a startup's operations, has
-          depended on that skill.
+          I lead programs and operations in environments where priorities
+          compete, teams depend on one another, and the path forward isn't
+          always obvious.
+        </p>
+        <p>
+          I've coordinated enterprise MarTech initiatives through a major
+          corporate merger, helped build a SaaS startup as its first employee,
+          supported organizational transformation through agile coaching, and
+          led client services and operations for a technology startup working
+          with national brands.
+        </p>
+        <p>
+          Those experiences have shaped how I work. I connect the broader
+          business context to the practical decisions teams make every day. I
+          help people understand what matters, establish ownership, and build
+          the structure needed to deliver.
+        </p>
+        <p>
+          I also design websites and support marketing for small businesses.
+          Having managed marketing for a family-owned home inspection company
+          and worked in real estate since 2016, including{' '}
+          <a href="https://realtyconnect.net/site/erin-ankeny/">relocation referrals</a>{' '}
+          today, I understand many of the practical challenges small business
+          owners face.
         </p>
       </div>
-      <ol class="timeline">
-        {timeline.map((item) => (
-          <li class="timeline-item">
-            <p class="timeline-years">{item.years}</p>
-            <div class="timeline-body">
-              <p class="timeline-title">{item.title}</p>
-              <p class="timeline-org">
-                {item.link ? <a href={item.link}>{item.org}</a> : item.org}
-              </p>
-              {item.note && <p class="timeline-note">{item.note}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="parallel">
+    </div>
+  </section>
+
+  <section class="band wrap" aria-labelledby="approach-heading">
+    <SectionHead id="approach-heading" title="How I approach the work" />
+    <dl class="approach">
+      {approach.map((item) => (
+        <div class="approach-item">
+          <dt>{item.title}</dt>
+          <dd>{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="band wrap" aria-labelledby="highlights-heading">
+    <SectionHead id="highlights-heading" title="Career highlights" />
+    <div class="grid">
+      <p class="col-text">
+        I started as a technical writer, turning what engineers build into
+        something the rest of the world can understand. Everything since,
+        from program leadership to running a startup's operations, has
+        depended on that skill.
+      </p>
+    </div>
+    <ol class="timeline">
+      {timeline.map((item) => (
+        <li class="timeline-item grid">
+          <p class="timeline-years tabular">{item.years}</p>
+          <div class="timeline-body">
+            <h3 class="timeline-title">{item.title}</h3>
+            <p class="timeline-org">
+              {item.link ? <a href={item.link}>{item.org}</a> : item.org}
+            </p>
+            {item.note && <p class="timeline-note">{item.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="grid">
+      <p class="col-text parallel">
         Alongside those roles I've worked as a consultant for an insurance
         agency, Knights of Columbus Insurance through the Callaway Agency,
         from 2016 to 2024, and in real estate since 2016, first as a licensed
         realtor with Weichert and since 2021 as a relocation specialist with
         License Park Realty.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="education-heading">
-      <h2 id="education-heading">Education</h2>
-      <ul class="education">
-        <li>
-          <strong>University of Maryland Global Campus.</strong> Master of
-          Science in Technology Management.
-        </li>
-        <li>
-          <strong>University of Maryland, College Park.</strong> Bachelor of
-          Arts in History and American Studies, with focus areas in
-          Psychology and Sociology.
-        </li>
-      </ul>
-    </section>
+  <section class="band wrap" aria-labelledby="education-heading">
+    <SectionHead id="education-heading" title="Education" />
+    <ul class="education">
+      <li>
+        <strong>University of Maryland Global Campus.</strong> Master of
+        Science in Technology Management.
+      </li>
+      <li>
+        <strong>University of Maryland, College Park.</strong> Bachelor of
+        Arts in History and American Studies, with focus areas in
+        Psychology and Sociology.
+      </li>
+    </ul>
+  </section>
 
-    <section aria-labelledby="community-heading">
-      <h2 id="community-heading">Community and mentorship</h2>
-      <p>
+  <section class="band wrap" aria-labelledby="community-heading">
+    <SectionHead id="community-heading" title="Community and mentorship" />
+    <div class="grid">
+      <p class="col-text">
         I believe in sharing what I've learned, creating opportunities for
         others, and contributing to communities where people can connect,
         grow, and succeed.
       </p>
-      {community.map((group) => (
-        <div class="community-group">
-          <h3 class="community-group-heading">{group.heading}</h3>
-          <ul class="community">
-            {group.entries.map((item) => (
-              <li class="community-item">
-                <p class="community-org">
-                  {item.link ? <a href={item.link}>{item.org}</a> : item.org}
-                </p>
-                <p class="community-role">{item.role}</p>
-                <p class="community-note">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </section>
+    </div>
+    {community.map((group) => (
+      <div class="community-group">
+        <h3 class="eyebrow eyebrow-red">{group.heading}</h3>
+        <ul class="community">
+          {group.entries.map((item) => (
+            <li class="community-item">
+              <p class="community-org">
+                {item.link ? <a href={item.link}>{item.org}</a> : item.org}
+              </p>
+              <p class="community-role">{item.role}</p>
+              <p class="community-note">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
 
-    <section aria-labelledby="ai-heading">
-      <h2 id="ai-heading">Technology and AI</h2>
-      <p>
-        I've worked alongside technical teams throughout my career,
-        translating complex requirements into plans, documentation,
-        decisions, and experiences that people can use.
-      </p>
-      <p>
-        Today, AI is part of that toolkit. I use it to explore ideas, create
-        working prototypes, accelerate documentation, support analysis, and
-        build digital experiences. My focus is on applying the technology
-        thoughtfully, with clear requirements, appropriate review, and
-        accountability for the finished work.
-      </p>
-      <p>
-        This portfolio is one example of that approach, combining my own
-        strategy, content direction, design decisions, and hands-on iteration
-        with AI-assisted development.
-      </p>
-    </section>
-  </div>
+  <section class="band wrap" aria-labelledby="ai-heading">
+    <SectionHead id="ai-heading" title="Technology and AI" />
+    <div class="grid">
+      <div class="col-text prose">
+        <p>
+          I've worked alongside technical teams throughout my career,
+          translating complex requirements into plans, documentation,
+          decisions, and experiences that people can use. AI is now part of
+          that toolkit, used with clear requirements, review, and
+          accountability for the finished work.
+        </p>
+        <p>
+          What I've built with it so far: this site, the Watercooler Arcade,
+          and a portfolio prototype.
+        </p>
+        <!-- TODO(Erin): the spec asks for specifics here. Confirm or
+             correct the three projects above (who the portfolio prototype
+             was for, and whether to name him), add a clause on what the
+             Watercooler Arcade is, and add one thing on this site you
+             decided or rewrote by hand, and why. -->
+        <p class="todo">
+          <strong>TODO(Erin):</strong> confirm the three projects above and
+          say in a few words what the Watercooler Arcade is. Then add one
+          thing on this site you decided or rewrote by hand, and why.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ClosingBand />
 </Base>
 
 <style>
   .page-intro {
-    padding-block-start: var(--space-48);
+    padding-block: var(--space-64) 0;
+    align-items: center;
   }
 
-  .page-intro p {
-    margin-top: var(--space-16);
-    font-size: var(--size-subhead);
-    color: var(--muted);
-    max-width: 60ch;
+  .lede {
+    margin-top: var(--space-24);
+    font-size: 1.25rem;
+    line-height: 1.5;
   }
 
-  /* The portrait is treated like the other standalone artwork on the site:
-     natural 7:10 ratio, card radius, no border or shadow (BRAND.md section
-     7). It takes the same right-hand column as the botanical beside "How I
-     approach the work", so the two sit on one rail. At phone width it runs
-     full width between the title and the introduction. */
-  .headshot {
-    margin: var(--space-24) 0 0;
+  .intro-photo {
+    margin-top: var(--space-32);
   }
 
-  .headshot img {
-    display: block;
+  .intro-photo img {
     width: 100%;
     height: auto;
-    border-radius: var(--radius-card);
   }
 
-  section {
-    margin-top: var(--space-48);
-  }
-
-  section p + p {
+  .prose p + p,
+  .prose p + .todo {
     margin-top: var(--space-16);
   }
 
-  h2 {
-    margin-bottom: var(--space-16);
+  .grid {
+    margin-top: var(--space-24);
   }
 
-  /* The portrait botanical sits beside the six approach items; at phone
-     width it follows them. */
-  .approach-section {
-    display: grid;
-    gap: var(--space-32);
-    align-items: start;
-  }
-
-  .approach-art img {
-    border-radius: var(--radius-card);
-  }
-
+  /* Approach: two items side by side on desktop, each a short claim and
+     the example that backs it. */
   .approach {
+    margin-top: var(--space-32);
     display: grid;
-    gap: var(--space-16);
+    gap: var(--space-32) var(--gutter);
   }
 
   .approach-item {
     padding-top: var(--space-16);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
   }
 
   .approach-item dt {
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--size-entry);
+    line-height: 1.25;
+    color: var(--black);
   }
 
   .approach-item dd {
-    margin-top: var(--space-4);
-    color: var(--muted);
-    font-size: var(--size-small);
-    line-height: 1.5;
+    margin-top: var(--space-12);
+    color: var(--gray-dark);
   }
 
+  /* Timeline: year range in red tabular numerals on the left, role and
+     company on the right, hairline dividers. */
   .timeline {
     list-style: none;
     padding: 0;
-    margin-top: var(--space-24);
+    margin-top: var(--space-32);
+    border-bottom: 1px solid var(--rule);
   }
 
   .timeline-item {
-    display: grid;
-    gap: var(--space-4) var(--space-24);
-    padding-block: var(--space-16);
-    border-top: 1px solid var(--border);
-  }
-
-  /* Both selectors are needed to outrank the generic `section p + p`
-     spacing rule above once Astro scopes them. */
-  .timeline-item p,
-  .timeline-item p + p {
-    margin: 0;
+    margin-top: 0;
+    padding-block: var(--space-24);
+    border-top: 1px solid var(--rule);
   }
 
   .timeline-years {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: var(--size-eyebrow);
-    color: var(--muted);
+    font-size: var(--size-small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--red);
+    padding-top: 0.2em;
   }
 
   .timeline-title {
-    font-weight: 500;
+    margin-top: var(--space-4);
+    font-size: 1.25rem;
   }
 
   .timeline-org {
-    font-size: var(--size-small);
+    margin-top: var(--space-4);
+    font-weight: 500;
   }
 
-  .parallel,
-  .education {
-    margin-top: var(--space-24);
-    color: var(--muted);
+  .timeline-note {
+    margin-top: var(--space-8);
+    font-size: var(--size-small);
+    line-height: 1.5;
+    color: var(--gray-dark);
+  }
+
+  .parallel {
+    color: var(--gray-dark);
   }
 
   .education {
     list-style: none;
     padding: 0;
+    margin-top: var(--space-24);
     display: grid;
     gap: var(--space-12);
   }
 
   .education strong {
-    font-weight: 500;
-    color: var(--text);
+    font-weight: 600;
   }
 
-  .timeline-item p + p.timeline-note {
-    margin-top: var(--space-4);
-    font-size: var(--size-small);
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* Community and mentorship: three understated groups, each a two-column
-     grid of compact entries with the same hairline-top treatment as the
-     approach list, so nothing new is introduced. Group headings borrow the
-     timeline's italic eyebrow so they stay secondary to the section title. */
   .community-group {
-    margin-top: var(--space-24);
-  }
-
-  .community-group-heading {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 400;
-    font-size: var(--size-eyebrow);
-    color: var(--muted);
-    margin-bottom: var(--space-8);
+    margin-top: var(--space-32);
   }
 
   .community {
     list-style: none;
     padding: 0;
+    margin-top: var(--space-12);
     display: grid;
-    gap: var(--space-16) var(--space-32);
+    gap: var(--space-16) var(--gutter);
   }
 
   .community-item {
     padding-top: var(--space-16);
-    border-top: 1px solid var(--border);
-  }
-
-  .community-item p,
-  .community-item p + p {
-    margin: 0;
+    border-top: 1px solid var(--rule);
   }
 
   .community-org {
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .community-role {
     font-size: var(--size-small);
+    font-weight: 500;
   }
 
-  .community-item p + p.community-note {
+  .community-note {
     margin-top: var(--space-4);
     font-size: var(--size-small);
-    color: var(--muted);
     line-height: 1.5;
+    color: var(--gray-dark);
   }
 
   @media (min-width: 768px) {
-    .page-intro {
-      display: grid;
-      grid-template-columns: 1fr 260px;
-      gap: var(--space-16) var(--space-48);
-      align-items: start;
-    }
-
-    .page-intro h1 {
-      grid-column: 1;
-    }
-
-    .page-intro p {
-      grid-column: 1;
-    }
-
-    .headshot {
-      grid-column: 2;
-      grid-row: 1 / 3;
-      margin-top: 0;
-    }
-
-    .approach-section {
-      grid-template-columns: 1fr 260px;
-      gap: var(--space-48);
-    }
-
-    .approach-art {
-      margin-top: var(--space-48);
-    }
-
-    .timeline-item {
-      grid-template-columns: 180px 1fr;
-    }
-
+    .approach,
     .community {
       grid-template-columns: 1fr 1fr;
     }
@@ -570,18 +498,36 @@ const community = [
 
   @media (min-width: 1024px) {
     .page-intro {
-      padding-block-start: var(--space-64);
-      grid-template-columns: 1fr 300px;
-      column-gap: var(--space-64);
+      padding-top: var(--space-96);
     }
 
-    section {
-      margin-top: var(--space-64);
+    .intro-text {
+      grid-column: 1 / span 6;
     }
 
-    .approach-section {
-      grid-template-columns: 1fr 300px;
-      gap: var(--space-64);
+    .intro-photo {
+      grid-column: 7 / span 6;
+      margin-top: 0;
+    }
+
+    .approach {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .approach-item {
+      grid-column: span 5;
+    }
+
+    .community {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .timeline-years {
+      grid-column: 1 / span 3;
+    }
+
+    .timeline-body {
+      grid-column: 4 / span 8;
     }
   }
 </style>

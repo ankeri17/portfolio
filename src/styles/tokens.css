@@ -1,40 +1,59 @@
-/* Design tokens. Every value here traces to BRAND.md sections 4 through 6.
-   Do not add colors, fonts, or spacing values that aren't in that file. */
+/* Design tokens. Every value traces to docs/VISUAL_SPEC.md (the November
+   2026 visual spec), which supersedes the color, type, and layout sections
+   of BRAND.md. Do not add colors, fonts, or spacing values that aren't in
+   that file.
+
+   Contrast (WCAG 2.1, checked November 2026):
+     --red on --paper            4.76  AA body text and links
+     --paper on --red (button)   4.76  AA
+     --paper on --red-dark       6.92  AA (button hover)
+     --gray-mid on --paper       4.61  AA, meta text only; never lighter
+     --gray-dark on --paper      9.59
+     --gold on --ink (dark band) 10.70
+     --ink on --gold (button)    10.70
+     --rule on --ink             12.44 (secondary text on dark bands)
+     --red on --ink              3.26  large text only; prefer gold on dark
+   Failing pairs, never use: --gold on --paper (1.4), and --red or
+   --gray-mid as text on --paper-alt (4.33 and 4.19). */
 
 :root {
-  /* Color (BRAND.md section 4). Palette inspired by the custom artwork:
-     crimson, charcoal, gold, ivory, taupe. */
-  --paper:          #FAF6EE;  /* page background, warm ivory */
-  --panel:          #F2ECE1;  /* section tint, cards, secondary surfaces */
-  --border:         #D8C9B7;  /* hairline rules, taupe */
-  --ink:            #1D1D1D;  /* headings, charcoal */
-  --text:           #292522;  /* body copy */
-  --muted:          #6B625A;  /* secondary text, captions, metadata */
-  --crimson:        #C8102E;  /* accent: links, primary button, marks */
-  --crimson-deep:   #8E1022;  /* accent hover and active */
-  --crimson-tint:   #F6E4E3;  /* accent wash, used rarely */
-  --gold:           #E6B43C;  /* small accents, dividers, decorative marks */
-  --gold-tint:      #F7ECD2;  /* gold wash, used rarely */
+  /* Color: University of Maryland palette, used as accents */
+  --red:       #E21833;  /* Maryland Red: links, active nav, labels, numerals, focus, primary button */
+  --red-dark:  #B3122A;  /* hover and pressed state for red */
+  --gold:      #FFD200;  /* Maryland Gold: dark bands only, never on white */
+  --black:     #000000;  /* display headings */
+  --ink:       #242424;  /* body text on light; dark band background */
+  --gray-dark: #454545;  /* secondary text, captions, dates */
+  --gray-mid:  #757575;  /* meta text only; form control borders */
+  --rule:      #E6E6E6;  /* hairlines, screenshot frames; text on dark bands */
+  --paper:     #FFFFFF;  /* page background */
+  --paper-alt: #F4F4F4;  /* alternate light band, at most one per page */
 
-  /* Type families (BRAND.md section 5) */
+  /* Type families */
   --font-display: 'Newsreader', Georgia, serif;
   --font-body:    'Instrument Sans', system-ui, sans-serif;
 
-  /* Type scale, desktop (BRAND.md section 5) */
-  --size-hero:    4rem;       /* 64px */
-  --size-title:   2.5rem;     /* 40px */
-  --size-heading: 1.75rem;    /* 28px */
-  --size-subhead: 1.125rem;   /* 18px */
-  --size-body:    1.0625rem;  /* 17px */
-  --size-small:   0.875rem;   /* 14px */
-  --size-eyebrow: 0.9375rem;  /* 15px */
+  /* Type scale, desktop */
+  --size-hero:    4.5rem;    /* 72px */
+  --size-title:   3.5rem;    /* 56px, H1 */
+  --size-heading: 2.25rem;   /* 36px, H2 */
+  --size-entry:   1.5rem;    /* 24px, H3 */
+  --size-stat:    3.5rem;    /* 56px */
+  --size-body:    1.125rem;  /* 18px */
+  --size-small:   0.875rem;  /* 14px */
+  --size-eyebrow: 0.8125rem; /* 13px */
 
-  /* Layout (BRAND.md section 6) */
-  --content-width: 680px;
-  --canvas-width:  1040px;
+  /* Layout: 12-column grid */
+  --max-width: 1200px;
+  --margin: 24px;
   --gutter: 24px;
+  --measure: 66ch;
 
-  /* Spacing scale (BRAND.md section 6) */
+  /* Distance from the viewport edge to the grid's left edge. The connector
+     rule uses it to run in from the left margin. */
+  --edge: max(var(--margin), calc((100vw - var(--max-width)) / 2));
+
+  /* Spacing scale */
   --space-4:   4px;
   --space-8:   8px;
   --space-12:  12px;
@@ -46,35 +65,31 @@
   --space-96:  96px;
   --space-128: 128px;
 
-  --section-gap: var(--space-64);
+  --section-pad: var(--space-64);
 
-  /* Corners (BRAND.md section 6) */
-  --radius-control: 4px;
-  --radius-card:    8px;
+  /* Corners: screenshots and form controls only. Everything else is square. */
+  --radius-frame: 4px;
 
-  /* Motion (BRAND.md section 8) */
+  --shadow-frame: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
+
   --transition: 150ms ease-out;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --gutter: 48px;
-  }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: 64px;
-    --section-gap: var(--space-96);
+    --margin: 48px;
+    --section-pad: var(--space-96);
   }
 }
 
-/* Mobile type scale (BRAND.md section 5): hero 40px, page title 28px,
-   section heading 22px. Body stays 17px. */
+/* Mobile type scale */
 @media (max-width: 767px) {
   :root {
-    --size-hero:    2.5rem;    /* 40px */
-    --size-title:   1.75rem;   /* 28px */
-    --size-heading: 1.375rem;  /* 22px */
+    --size-hero:    2.75rem;   /* 44px */
+    --size-title:   2.375rem;  /* 38px */
+    --size-heading: 1.75rem;   /* 28px */
+    --size-entry:   1.3125rem; /* 21px */
+    --size-stat:    2.5rem;    /* 40px */
+    --size-body:    1.0625rem; /* 17px */
   }
 }

@@ -1,12 +1,13 @@
 @import './tokens.css';
 
-/* Self-hosted fonts (BRAND.md section 5). Both files are variable fonts
-   covering weights 400 and 500. Latin subset only. */
+/* Self-hosted fonts. Newsreader and Instrument Sans are variable fonts
+   (Newsreader 200 to 800, Instrument Sans 400 to 700), so one file covers
+   every weight the site uses. Latin subset only. */
 
 @font-face {
   font-family: 'Instrument Sans';
   font-style: normal;
-  font-weight: 400 500;
+  font-weight: 400 600;
   font-display: swap;
   src: url('/fonts/instrument-sans-latin.woff2') format('woff2');
 }
@@ -14,17 +15,9 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400 500;
+  font-weight: 500 600;
   font-display: swap;
   src: url('/fonts/newsreader-latin.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/newsreader-italic-latin.woff2') format('woff2');
 }
 
 /* Reset */
@@ -38,21 +31,25 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Full-bleed bands stretch to 100vw, which includes the scrollbar;
-     clip the sliver of overflow instead of showing a horizontal scroll. */
+  /* Full-bleed bands and the connector rule reach the viewport edge, and
+     100vw includes the scrollbar; clip that sliver instead of scrolling. */
   overflow-x: clip;
 }
 
 body {
   background: var(--paper);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--size-body);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 img,
@@ -67,140 +64,225 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  color: var(--ink);
+  font-weight: 500;
+  color: var(--black);
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--size-title);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 h2 {
   font-size: var(--size-heading);
-  line-height: 1.25;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 h3 {
-  font-family: var(--font-body);
-  font-size: var(--size-subhead);
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: var(--size-entry);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-p {
-  max-width: 68ch;
+p,
+li,
+dd {
+  max-width: var(--measure);
 }
 
 small,
 .text-small {
   font-size: var(--size-small);
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1.4;
 }
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eyebrow label: small uppercase line above a heading. The numbered
+   section eyebrow (01, 02, 03) uses .eyebrow-num, red on light and gold on
+   dark bands. */
 
 .eyebrow {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-body);
   font-size: var(--size-eyebrow);
-  line-height: 1.4;
-  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
 }
 
-/* Links (BRAND.md section 7) */
+.eyebrow-red,
+.eyebrow-num {
+  color: var(--red);
+}
+
+.eyebrow-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links */
 
 a {
-  color: var(--crimson);
+  color: var(--red);
   text-decoration: none;
 }
 
-a:hover {
+/* Links in running text keep a resting underline so they don't rely on
+   color alone (WCAG 1.4.1). Visited stays the same color. */
+main p a:not([class]),
+main li a:not([class]),
+main dd a:not([class]) {
   text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Links inside running text keep a resting underline so they don't rely
-   on color alone (WCAG 1.4.1). Softened underline color keeps it quiet;
-   hover brings it to full strength. Nav, cards, and buttons stay bare. */
-
-main p a:not(.button-primary):not(.button-secondary) {
-  text-decoration: underline;
-  text-underline-offset: 2px;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--crimson) 40%, transparent);
+  text-underline-offset: 3px;
 }
 
-main p a:not(.button-primary):not(.button-secondary):hover {
-  text-decoration-color: var(--crimson);
+main p a:not([class]):hover,
+main li a:not([class]):hover,
+main dd a:not([class]):hover {
+  color: var(--red-dark);
 }
 
-/* Focus (BRAND.md section 9) */
+/* Secondary action: a text link with an arrow. Underline on hover. */
+.link-arrow {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--red);
+}
+
+.link-arrow::after {
+  content: ' \2192';
+}
+
+.link-arrow:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Focus */
 
 :focus-visible {
-  outline: 2px solid var(--crimson);
-  outline-offset: 2px;
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
 }
 
-/* Layout shell */
+/* Layout: a 1200px grid with 24px margins on phones and 48px from 1024px.
+   .wrap is the container; .grid turns on the 12 columns at desktop. Text
+   blocks take columns 1 to 8, images 6 or 7 to 12. Below 1024px every
+   column stacks. */
 
-.canvas {
+.wrap {
   width: 100%;
-  max-width: calc(var(--canvas-width) + 2 * var(--gutter));
+  max-width: calc(var(--max-width) + 2 * var(--margin));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: var(--margin);
 }
 
-.content {
-  width: 100%;
-  max-width: var(--content-width);
-  margin-inline: auto;
+.band {
+  padding-block: var(--section-pad);
 }
 
-/* Buttons (BRAND.md section 7) */
+/* Two light sections in a row share one gap instead of stacking two. */
+.band:not(.band-dark) + .band:not(.band-dark) {
+  padding-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .col-text {
+    grid-column: 1 / span 8;
+  }
+}
+
+/* Dark band: full-bleed charcoal with gold accents. White type, gold for
+   numerals, rules, links, and the primary button. Red text is never used
+   here at body size (3.26:1). */
+
+.band-dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.band-dark h1,
+.band-dark h2,
+.band-dark h3 {
+  color: var(--paper);
+}
+
+.band-dark .eyebrow {
+  color: var(--rule);
+}
+
+.band-dark .eyebrow-num,
+.band-dark .eyebrow-red {
+  color: var(--gold);
+}
+
+.band-dark a:not([class]),
+.band-dark .link-arrow {
+  color: var(--gold);
+}
+
+.band-dark :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Buttons. One primary per section. Square corners. */
 
 .button-primary {
   display: inline-block;
-  background: var(--crimson);
+  background: var(--red);
   color: var(--paper);
   font-family: var(--font-body);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  padding: 10px 20px;
+  padding: 14px 22px;
   border: none;
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
   transition: background var(--transition);
 }
 
 .button-primary:hover {
-  background: var(--crimson-deep);
-  text-decoration: none;
+  background: var(--red-dark);
 }
 
-.button-secondary {
-  display: inline-block;
-  background: transparent;
+.band-dark .button-primary {
+  background: var(--gold);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.4;
-  padding: 10px 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  cursor: pointer;
-  transition: background var(--transition);
 }
 
-.button-secondary:hover {
-  background: var(--panel);
-  text-decoration: none;
+.band-dark .button-primary:hover {
+  background: var(--paper);
 }
 
-/* Forms (Contact page). Controls take the 4px radius per BRAND.md
-   section 6. */
+/* Screenshot frame: real work artifacts. Hairline border, small radius,
+   soft shadow. No browser chrome, no device mockups, no tilt. */
+
+.frame {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-frame);
+  box-shadow: var(--shadow-frame);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* Forms (Contact page). Control borders use --gray-mid so they meet the
+   3:1 non-text contrast minimum; --rule would not. */
 
 .field {
   display: flex;
@@ -214,18 +296,19 @@ main p a:not(.button-primary):not(.button-secondary):hover {
 
 .field label {
   font-size: var(--size-small);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   font-family: var(--font-body);
   font-size: var(--size-body);
   line-height: 1.5;
   color: var(--ink);
   background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border: 1px solid var(--gray-mid);
+  border-radius: var(--radius-frame);
   padding: var(--space-8) var(--space-12);
   width: 100%;
 }
@@ -235,32 +318,20 @@ main p a:not(.button-primary):not(.button-secondary):hover {
   resize: vertical;
 }
 
-.field select {
-  font-family: var(--font-body);
-  font-size: var(--size-body);
-  line-height: 1.5;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  padding: var(--space-8) var(--space-12);
-  width: 100%;
-}
-
 .field .hint,
 .field .error {
   font-size: var(--size-small);
-  line-height: 1.5;
-  color: var(--muted);
+  line-height: 1.4;
+  color: var(--gray-dark);
 }
 
 .field .error {
-  color: var(--crimson);
+  color: var(--red);
 }
 
 .field [aria-invalid='true'],
 .field :user-invalid {
-  border-color: var(--crimson);
+  border-color: var(--red);
 }
 
 /* Spam honeypot: hidden from everyone, kept out of the tab order in the
@@ -294,10 +365,10 @@ main p a:not(.button-primary):not(.button-secondary):hover {
   position: absolute;
   left: var(--space-16);
   top: var(--space-16);
+  z-index: 10;
   background: var(--paper);
   padding: var(--space-8) var(--space-16);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border: 1px solid var(--ink);
   transform: translateY(-200%);
 }
 
@@ -305,38 +376,22 @@ main p a:not(.button-primary):not(.button-secondary):hover {
   transform: none;
 }
 
-/* Marginalia wrapper: paragraphs with an aside position against this */
+/* Placeholder for copy Erin still has to write. Visible on purpose so the
+   gap can't ship unnoticed; search the repo for TODO(Erin) to find them
+   all. Remove each one when the real copy goes in. */
 
-.annotated {
-  position: relative;
-}
-
-/* Placeholder marker (BRAND.md section 12): visible on purpose, removed
-   before launch */
-
-.placeholder {
-  background: var(--crimson-tint);
-  color: var(--crimson);
+.todo {
+  border: 2px dashed var(--red);
+  padding: var(--space-16) var(--space-24);
   font-size: var(--size-small);
-  padding: 2px 6px;
-  border-radius: var(--radius-control);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: var(--measure);
 }
 
-/* Motion (BRAND.md section 8): hero reveal is the whole load budget */
-
-@keyframes hero-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-reveal {
-  animation: hero-reveal 400ms ease-out both;
+.todo strong {
+  color: var(--red);
 }
 
 @media (prefers-reduced-motion: reduce) {

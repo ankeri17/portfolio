@@ -1,0 +1,182 @@
+---
+// A work entry as an offset row, not a boxed card. Text on the left
+// (columns 1 to 5), image on the right (columns 7 to 12). With `flip`, the
+// sides swap; the Work page alternates, Home keeps images right. With no
+// image, the text takes columns 1 to 8.
+//
+// Screenshots get the hairline frame and soft shadow; abstract art is
+// borderless with square corners, cropped to 4:3. On phones the image
+// follows the text.
+import ArtImage from './ArtImage.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  kind: string;
+  summary: string;
+  years?: string;
+  status?: 'complete' | 'in-progress';
+  caseStudy?: boolean;
+  link?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageType?: 'art' | 'screenshot';
+  stat?: { value: string; label: string };
+  flip?: boolean;
+}
+
+const {
+  id,
+  title,
+  kind,
+  summary,
+  years,
+  status = 'complete',
+  caseStudy = true,
+  link,
+  image,
+  imageAlt,
+  imageWidth = 1600,
+  imageHeight = 1000,
+  imageType = 'art',
+  stat,
+  flip = false,
+} = Astro.props;
+
+const meta = status === 'in-progress' ? 'In progress' : years;
+---
+
+<article class:list={['entry', 'grid', { flip, 'no-image': !image }]} id={id}>
+  <div class="entry-text">
+    <p class="eyebrow eyebrow-red">{kind}</p>
+    <h3>{title}</h3>
+    {meta && <p class="meta tabular">{meta}</p>}
+    <p class="summary">{summary}</p>
+    {stat && (
+      <p class="stat">
+        <span class="stat-value tabular">{stat.value}</span>
+        <span class="stat-label">{stat.label}</span>
+      </p>
+    )}
+    {caseStudy ? (
+      <p class="more">
+        <a class="link-arrow" href={`/work/${id}/`}>
+          Read the case study<span class="visually-hidden">: {title}</span>
+        </a>
+      </p>
+    ) : link ? (
+      <p class="more">
+        <a class="link-arrow" href={link}>Visit {link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
+      </p>
+    ) : null}
+  </div>
+  {image && (
+    <div class:list={['entry-media', imageType === 'screenshot' ? 'frame' : 'art-crop']}>
+      <ArtImage
+        src={image}
+        alt={imageAlt ?? ''}
+        width={imageWidth}
+        height={imageHeight}
+        fit={imageType === 'art' ? 'cover' : 'natural'}
+        sizes="(min-width: 1024px) 580px, 100vw"
+      />
+    </div>
+  )}
+</article>
+
+<style>
+  .entry {
+    padding-block: var(--space-64);
+    border-top: 1px solid var(--rule);
+  }
+
+  .entry:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    margin-top: var(--space-12);
+  }
+
+  .meta {
+    margin-top: var(--space-8);
+    font-size: var(--size-small);
+    font-weight: 500;
+    color: var(--gray-dark);
+  }
+
+  .summary {
+    margin-top: var(--space-16);
+  }
+
+  .stat {
+    margin-top: var(--space-24);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-12);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--size-heading);
+    line-height: 1;
+    color: var(--black);
+  }
+
+  .stat-label {
+    font-size: var(--size-small);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--gray-dark);
+    max-width: 28ch;
+  }
+
+  .more {
+    margin-top: var(--space-24);
+  }
+
+  .entry-media {
+    margin-top: var(--space-32);
+  }
+
+  /* Abstract art: 4:3 on desktop, sharp corners, no border or shadow. */
+  .art-crop {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 1024px) {
+    .entry {
+      align-items: center;
+    }
+
+    .entry-text {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+    }
+
+    .no-image .entry-text {
+      grid-column: 1 / span 8;
+    }
+
+    .entry-media {
+      grid-column: 7 / span 6;
+      grid-row: 1;
+      margin-top: 0;
+    }
+
+    .flip .entry-text {
+      grid-column: 8 / span 5;
+    }
+
+    .flip .entry-media {
+      grid-column: 1 / span 6;
+    }
+
+    .flip.no-image .entry-text {
+      grid-column: 1 / span 8;
+    }
+  }
+</style>

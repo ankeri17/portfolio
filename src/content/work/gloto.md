@@ -1,5 +1,5 @@
 ---
-title: 'Leading client services and operations at Gloto'
+title: 'Gloto: from client services director to EVP'
 category: 'programs'
 kind: 'Startup operations and client delivery'
 organization: 'Gloto'
@@ -9,11 +9,11 @@ status: 'complete'
 summary: 'Led client services and later executive operations for a technology startup delivering custom web and mobile products for nationally recognized brands.'
 highlight: 'Clients included Marvel, the NBA, NBCUniversal, Wyndham Worldwide, and Google.'
 image: '/images/art/gloto.webp'
-imageAlt: 'Crimson, gold, and black ribbons weaving through a field of circles and small connected nodes.'
+imageAlt: 'Abstract art: ribbons weaving through circles and small connected nodes, representing client work across many brands.'
 imageWidth: 1448
 imageHeight: 1086
 order: 2
-featured: true
+featured: false
 ---
 
 ## Overview
