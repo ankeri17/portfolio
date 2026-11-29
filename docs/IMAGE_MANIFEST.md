@@ -24,7 +24,7 @@ The Hello Again, ShopHappens, Inside Out, and photographer art; the two Home "Wh
 |---|---|---|
 | `headshot-hero.webp` (800 x 1000) and `-400.webp` | Home hero, right side, 360px wide | 4:5 crop of `assets/headshot-original.png` (1254 square), centered on the face. The source can't reach the spec's 1440 x 1800. |
 | `art/hero-work.webp` (1184 x 666) | Work page intro | Sticky-note planning session, 16:9. |
-| `work/planning-session.webp` (1000 x 667) and `-800.webp` | About page intro | 3:2 crop of `assets/img/hero-work-original.webp`, with Erin right of center. The source is 667 tall, so 1800 x 1200 isn't possible. |
+| `work/presenting.webp` (1080 x 720) and `-800.webp` | About page intro | Erin at a podium during an internal presentation. 3:2 crop of the uploaded photo; the slide was already blurred, and its confidentiality footer was painted out before publishing (approved by Erin). Source in `assets/img/presenting-original.jpg`. |
 | `work/tealium-digital-velocity-panel-clean.*` | Sentinel Insights case study body | Unchanged. |
 | `og.png` (1200 x 630) | Social sharing | Charcoal panel with name and gold connector rule, converging-strands art on the right. |
 | `favicon.svg` | Browser tab | Charcoal square, white "ea", gold connector rule. |
