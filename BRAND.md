@@ -4,7 +4,7 @@ Brand and design guide for **erinankeny.com**.
 
 Read this file before starting any work in this repo. Every color, typeface, and spacing decision comes from here. If something isn't covered, ask rather than inventing a new token.
 
-Status: working draft. Hero copy and the two areas were approved by Erin in October 2026. Other copy on the site is draft until she signs it off.
+Status: working draft. Hero copy was approved by Erin in November 2026 and the two areas in October 2026. Other copy on the site is draft until she signs it off.
 
 ---
 
@@ -36,13 +36,13 @@ LinkedIn holds a chronological list of jobs in a format someone else controls. T
 
 **Verified background.** Titles and dates on the site come from Erin's October 2026 content brief. Red Hat (July 2026 to present), Sentinel Insights EVP and founding team (July 2021 to June 2026), Project 3 Consulting (August 2021 to March 2025), Humana (January 2024 to April 2025), Charles Schwab (June to August 2021), TD Ameritrade (July 2018 to June 2021), Oracle (July 2017 to July 2018), Gloto (January 2012 to June 2016, two roles), Inside Out Home Inspector (January 2017 to September 2024). Change these only with a new source from Erin.
 
-**Hero copy (approved by Erin, October 2026):**
+**Hero copy (approved by Erin, November 2026):**
 
-> Making complex work easier to move forward.
+> Twenty years translating between teams that don't think alike.
 >
-> I lead programs, build operations, and connect technical and business teams so good ideas become work that actually gets done.
->
-> Over 20 years across enterprise technology, startups, and digital operations.
+> Enterprise technology, startups, and small business.
+
+The October headline, "Making complex work easier to move forward," is retired.
 
 The earlier line, "I help people who don't speak the same language build things together," is retired from the hero but the idea stays in the Home and Work copy as the throughline.
 

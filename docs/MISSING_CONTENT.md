@@ -1,57 +1,19 @@
 # Open questions for Erin
 
-The October 2026 content brief resolved every placeholder. The site carries no visible editorial markers. What remains is a short list of facts where the brief and earlier notes disagreed, or where an assumption was made.
-
-## Dates that differ from what Erin said earlier
-
-The brief's dates were used on the site because it is sourced from uploaded records. Confirm them, and the timeline in `src/pages/about.astro` is a one-line change each.
-
-| Role | Erin said earlier | Brief says (now on site) |
-|---|---|---|
-| Humana, agile coach | 2023 to 2024 | January 2024 to April 2025 |
-| Raytheon Solipsys | 2007 to 2011 | July 2006 to March 2011 |
-
-## Assumptions made
-
-- **Bayer Crop Science** has no dates in the brief and is described as consulting work. It appears as an engagement note under Project 3 Consulting on the About timeline, not as its own entry. Move it if it was a separate contract.
-- **TD Ameritrade "more than 100 digital properties" and OneTrust.** The brief says to keep the 100-plus figure only if existing project material supports it. It came from the copy Erin wrote for the previous version of the site, so it stays, with OneTrust alongside Tealium as before. Say the word to drop either.
-- **Date style.** The brief writes ranges with an en dash (2021–2026). The site uses "2021 to 2026" throughout, matching BRAND.md's no-dash rule and the existing voice.
-- **Page titles** follow the brief's capitalization ("Program & Operations Leadership") in the browser tab and search results only. Visible headings stay in sentence case per BRAND.md.
+Everything from the October brief and the November 2026 visual spec is resolved. Two items remain.
 
 ## Still to do when ready
 
-- **Photographer site.** Launch date and URL, then set `status: 'complete'` and add `link` in `src/content/work/photographer-site.md`.
-- **Contact form delivery.** Send a test message on the deployed site and confirm it arrives. Form detection may need enabling in the Netlify dashboard.
+- **Photographer site.** When the site is live and the photographer okays the link, set `status: 'complete'` and add `link` in `src/content/work/photographer-site.md`. This is the only `TODO(Erin)` left in the code.
+- **Contact form delivery.** Send a test message on the deployed site and confirm it arrives in the Netlify dashboard and by email. Enable form detection in Netlify if it doesn't.
 
-## November 2026 visual spec: copy Erin needs to write
-
-Search the repo for `TODO(Erin)` to find each one. Visible placeholders render in a dashed red box so they can't ship unnoticed.
-
-- **Home hero headline.** The spec asks for a new line from Erin's throughline. The approved October headline stays until then (comment in `src/pages/index.astro`).
-- **Home, How I work (03).** One short story, five to seven sentences, about a stalled project. Visible placeholder. An anonymized colleague quote sits below it.
-- **About, Technology and AI.** Confirm the three projects named (this site, the Watercooler Arcade, a portfolio prototype), say what the Arcade is, and add one thing decided or rewritten by hand. Visible placeholder.
-- **Hello Again title.** Confirm the number of properties so the title can say "two Wisconsin rentals" or similar. Add a stat only if verified.
-- **BLB Renovations summary.** One or two sentences on the site.
-
-## Assumptions made in the November 2026 pass
-
-- **Home stat row** has a section label, "At a glance," so it can carry the `01` numeral. Rename freely.
-- **Stats used** (each from existing site copy): 20+ years; 100+ digital properties at MEDAL; 1st employee at Sentinel; 2007 for ShopHappens. Per entry: MEDAL 100+, Sentinel 3 CEOs, Inside Out 7 years, ShopHappens 2007.
-- **About approach** is cut to two items, each with an example taken from the MEDAL and Sentinel case studies.
-- **About timeline** shows years only; month-level dates remain in the case studies.
-- **Hero support line** is now the spec's single line ("More than 20 years across enterprise technology, startups, and small business."). The October lede sentence was dropped to match.
-- **Footer description**: "Program and operations leader in Columbia, Maryland," taken from the spec's hero eyebrow.
-- **Light gray band** (`#F4F4F4`) is not used: red and gray-mid text both fail AA on it (4.33 and 4.19).
-- **The marginalia aside** on About was removed; its paragraph stays.
-
-## Colleague quotes (added November 2026)
+## Colleague quotes
 
 Verbatim excerpts from LinkedIn recommendations, anonymized at Erin's request: no names, only the relationship and year. Keep any future quotes the same way.
 
 | Quote | Where | Caption |
 |---|---|---|
-| "Turn a disjointed mess of a team into..." | Home, How I work | Colleague on a digital marketing program at Bayer Crop Science, 2022 |
+| "I've witnessed her turn a disjointed mess of a team into..." | Home, How I work | Colleague on a digital marketing program at Bayer Crop Science, 2022 |
+| "She has a rare talent for communication..." | About, after How I approach the work | Product owner at Humana, 2025 |
 | "She communicates clearly..." | MEDAL case study, end | Teammate, 2019 |
 | "Erin earned the trust of her coworkers..." | Gloto case study, end | Colleague at Gloto, 2016 |
-
-Not used yet: a 2025 recommendation about agile coaching (a good fit for About) and a 2014 one whose text was cut off.

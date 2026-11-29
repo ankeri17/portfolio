@@ -8,8 +8,8 @@ summary: 'A portfolio and workshop site for a North Dakota photographer, built t
 order: 4
 featured: false
 caseStudy: false
-# Add the photographer's name, link, and a screenshot only after the site
-# is live and he approves.
+# TODO(Erin): when the photographer's site is live and he okays the link,
+# set status: 'complete' and add `link` (and a screenshot, if he agrees).
 ---
 
 A portfolio and booking site for a North Dakota photographer who leads workshops to prairie churches, abandoned farmsteads, and night skies. I'm designing and building it, and making his workshops easy to find and book.

@@ -233,6 +233,17 @@ const community = [
         </div>
       ))}
     </dl>
+    <!-- A verbatim, anonymized excerpt from a LinkedIn recommendation. -->
+    <figure class="quote">
+      <blockquote>
+        <p>
+          &ldquo;She has a rare talent for communication, easily bridging the
+          gap between technical teams and business stakeholders, and making
+          complex agile concepts simple.&rdquo;
+        </p>
+      </blockquote>
+      <figcaption>Product owner at Humana, 2025</figcaption>
+    </figure>
   </section>
 
   <section class="band wrap" aria-labelledby="highlights-heading">
@@ -319,23 +330,28 @@ const community = [
         <p>
           I've worked alongside technical teams throughout my career,
           translating complex requirements into plans, documentation,
-          decisions, and experiences that people can use. AI is now part of
-          that toolkit, used with clear requirements, review, and
-          accountability for the finished work.
+          decisions, and experiences that people can use.
         </p>
         <p>
-          What I've built with it so far: this site, the Watercooler Arcade,
-          and a portfolio prototype.
+          I work with AI every day, primarily Claude and ChatGPT. I set the
+          direction, make the decisions, and own the result. The tools do the
+          work I assign. Three projects I've built this way:
         </p>
-        <!-- TODO(Erin): the spec asks for specifics here. Confirm or
-             correct the three projects above (who the portfolio prototype
-             was for, and whether to name him), add a clause on what the
-             Watercooler Arcade is, and add one thing on this site you
-             decided or rewrote by hand, and why. -->
-        <p class="todo">
-          <strong>TODO(Erin):</strong> confirm the three projects above and
-          say in a few words what the Watercooler Arcade is. Then add one
-          thing on this site you decided or rewrote by hand, and why.
+        <p>
+          <strong>This site.</strong> I provided the guidance for the brief
+          and brand guide, directed every build step, and edited every line.
+          AI designed and built the site.
+        </p>
+        <p>
+          <strong><a href="https://watercooler-arcade.lovable.app">The Watercooler Arcade</a>.</strong>{' '}
+          Team-bonding games for remote teams, built with Lovable as part of
+          SheBuilds. It was inspired by the engagement activities I ran for my
+          teams back in 2020, when my team went remote.
+        </p>
+        <p>
+          <strong><a href="https://shophappens.com">ShopHappens</a>.</strong>{' '}
+          The shopping blog I've run since 2007, which was moved off of
+          WordPress to a fully custom static site with Claude Code.
         </p>
       </div>
     </div>
@@ -393,6 +409,10 @@ const community = [
     font-size: var(--size-entry);
     line-height: 1.25;
     color: var(--black);
+  }
+
+  .approach + .quote {
+    margin-top: var(--space-48);
   }
 
   .approach-item dd {

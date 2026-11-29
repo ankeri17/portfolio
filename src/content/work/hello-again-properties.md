@@ -1,5 +1,5 @@
 ---
-title: 'Hello Again Properties: booking site for Wisconsin rentals'
+title: 'Hello Again Properties: two Wisconsin rentals'
 category: 'websites'
 kind: 'Small business website'
 organization: 'Hello Again Properties'
@@ -11,9 +11,6 @@ highlight: 'Designed, built, and maintained, with each property given its own cl
 order: 2
 featured: true
 featuredOrder: 3
-# TODO(Erin): confirm how many properties, so the title can say so
-# ("booking site for two Wisconsin rentals"). Add a stat only if one is
-# verified (the spec suggests five-star reviews).
 # Screenshot: when public/images/work/hello-again-desktop.webp exists, add
 #   image: '/images/work/hello-again-desktop.webp'
 #   imageType: 'screenshot'
