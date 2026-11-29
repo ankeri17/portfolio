@@ -22,3 +22,24 @@ The brief's dates were used on the site because it is sourced from uploaded reco
 
 - **Photographer site.** Launch date and URL, then set `status: 'complete'` and add `link` in `src/content/work/photographer-site.md`.
 - **Contact form delivery.** Send a test message on the deployed site and confirm it arrives. Form detection may need enabling in the Netlify dashboard.
+
+## November 2026 visual spec: copy Erin needs to write
+
+Search the repo for `TODO(Erin)` to find each one. Visible placeholders render in a dashed red box so they can't ship unnoticed.
+
+- **Home hero headline.** The spec asks for a new line from Erin's throughline. The approved October headline stays until then (comment in `src/pages/index.astro`).
+- **Home, How I work (03).** One short story, five to seven sentences, about a stalled project. Optional colleague quote with permission. Visible placeholder.
+- **About, Technology and AI.** Confirm the three projects named (this site, the Watercooler Arcade, a portfolio prototype), say what the Arcade is, and add one thing decided or rewritten by hand. Visible placeholder.
+- **Hello Again title.** Confirm the number of properties so the title can say "two Wisconsin rentals" or similar. Add a stat only if verified.
+- **BLB Renovations summary.** One or two sentences on the site.
+
+## Assumptions made in the November 2026 pass
+
+- **Home stat row** has a section label, "At a glance," so it can carry the `01` numeral. Rename freely.
+- **Stats used** (each from existing site copy): 20+ years; 100+ digital properties at MEDAL; 1st employee at Sentinel; 2007 for ShopHappens. Per entry: MEDAL 100+, Sentinel 3 CEOs, Inside Out 7 years, ShopHappens 2007.
+- **About approach** is cut to two items, each with an example taken from the MEDAL and Sentinel case studies.
+- **About timeline** shows years only; month-level dates remain in the case studies.
+- **Hero support line** is now the spec's single line ("More than 20 years across enterprise technology, startups, and small business."). The October lede sentence was dropped to match.
+- **Footer description**: "Program and operations leader in Columbia, Maryland," taken from the spec's hero eyebrow.
+- **Light gray band** (`#F4F4F4`) is not used: red and gray-mid text both fail AA on it (4.33 and 4.19).
+- **The marginalia aside** on About was removed; its paragraph stays.

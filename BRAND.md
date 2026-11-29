@@ -8,6 +8,8 @@ Status: working draft. Hero copy and the two areas were approved by Erin in Octo
 
 ---
 
+> **November 2026: visual sections superseded.** `docs/VISUAL_SPEC.md` (Erin's visual spec and punch list) now governs color, background, typography, layout, signature elements, components, and imagery. Where it conflicts with sections 4 through 7, 10, or 11 below, the visual spec wins. Positioning, voice, and the never-invent-facts rule in this file still apply.
+
 ## 1. What this site is
 
 A personal site for Erin Ankeny. It is a supplement to her LinkedIn profile, not a lead-generation page for any single service.
@@ -81,6 +83,8 @@ Direct, warm, understated. She writes like a person talking, not a brand.
 ---
 
 ## 4. Color
+
+> Superseded by `docs/VISUAL_SPEC.md` section 2: the University of Maryland palette on white, with charcoal bands. The values below are the retired October 2026 palette, kept for history.
 
 Direction: **Editorial ivory with the artwork's palette.** Warm ivory page, charcoal type, crimson used with restraint, gold for small marks. Inspired by the University of Maryland colors, as an independent brand; never reproduce the university's logos or marks. Approved by Erin, October 2026, replacing the earlier plum palette.
 
