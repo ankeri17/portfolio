@@ -6,7 +6,8 @@ import ArtImage from '../../components/ArtImage.astro';
 // Case study page, one per work entry with `caseStudy: true`. The entry's
 // markdown body carries the five sections (Overview, Challenge, My role,
 // Approach, Outcome) as h2 headings; this template adds the header, the
-// facts block, the illustration, and the highlight.
+// facts block, the image, and the highlight. Screenshots get the hairline
+// frame; the three kept art pieces are borderless with square corners.
 
 export async function getStaticPaths() {
   const entries = await getCollection('work', (entry) => entry.data.caseStudy);
@@ -32,13 +33,15 @@ const facts = [
   title={`${d.title} | Erin Ankeny`}
   description={`${d.organization ? `${d.organization}: ` : ''}${d.summary}`}
 >
-  <article class="content case-study">
-    <header class="page-intro">
-      <p class="eyebrow">
-        <a href={`/work/#${d.category}`}>{areaLabel}</a> · {d.kind}
-      </p>
-      <h1>{d.title}</h1>
-      <p class="summary">{d.summary}</p>
+  <article class="wrap case-study">
+    <header class="grid page-intro">
+      <div class="col-text">
+        <p class="eyebrow eyebrow-red">
+          <a href={`/work/#${d.category}`}>{areaLabel}</a> · {d.kind}
+        </p>
+        <h1>{d.title}</h1>
+        <p class="summary">{d.summary}</p>
+      </div>
     </header>
 
     {facts.length > 0 && (
@@ -46,11 +49,15 @@ const facts = [
         {facts.map((fact) => (
           <div class="fact">
             <dt>{fact.label}</dt>
-            <dd>
-              {fact.value}
-            </dd>
+            <dd class="tabular">{fact.value}</dd>
           </div>
         ))}
+        {d.stat && (
+          <div class="fact">
+            <dt>In numbers</dt>
+            <dd><span class="tabular">{d.stat.value}</span> {d.stat.label}</dd>
+          </div>
+        )}
         {d.link && (
           <div class="fact">
             <dt>Site</dt>
@@ -60,26 +67,30 @@ const facts = [
       </dl>
     )}
 
-    <figure class="shot">
-      {d.image ? (
+    {d.image && (
+      <figure class:list={['shot', { frame: d.imageType === 'screenshot' }]}>
         <ArtImage
           src={d.image}
           alt={d.imageAlt ?? ''}
           width={d.imageWidth}
           height={d.imageHeight}
           loading="eager"
+          sizes="(min-width: 1248px) 1200px, 100vw"
         />
-      ) : null}
-    </figure>
+      </figure>
+    )}
 
-    {d.highlight && <p class="highlight">{d.highlight}</p>}
-
-    <div class="body">
-      <Content />
+    <div class="grid">
+      <div class="col-text">
+        {d.highlight && <p class="highlight">{d.highlight}</p>}
+        <div class="body">
+          <Content />
+        </div>
+      </div>
     </div>
 
     <footer class="case-footer">
-      <p><a href={`/work/#${d.category}`}>Back to {areaLabel.toLowerCase()}</a></p>
+      <p><a class="link-arrow" href={`/work/#${d.category}`}>Back to {areaLabel.toLowerCase()}</a></p>
       <p>
         Working on something like this?{' '}
         <a href="/contact/">Get in touch</a>.
@@ -89,86 +100,117 @@ const facts = [
 </Base>
 
 <style>
-  .page-intro {
-    padding-block-start: var(--space-48);
+  .case-study {
+    padding-block: var(--space-64) var(--section-pad);
   }
 
   .page-intro .eyebrow {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-16);
   }
 
   .page-intro .eyebrow a {
-    color: var(--muted);
+    color: inherit;
     text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-color: color-mix(in srgb, var(--crimson) 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
   .page-intro .eyebrow a:hover {
-    color: var(--crimson);
-    text-decoration-color: var(--crimson);
+    color: var(--red-dark);
   }
 
   .summary {
-    margin-top: var(--space-16);
-    font-size: var(--size-subhead);
-    color: var(--muted);
+    margin-top: var(--space-24);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--gray-dark);
   }
 
   .facts {
-    margin-top: var(--space-32);
+    margin-top: var(--space-48);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: var(--space-16) var(--space-24);
-    padding-block: var(--space-16);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-24) var(--gutter);
+    padding-block: var(--space-24);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
     font-size: var(--size-small);
-    line-height: 1.5;
+    line-height: 1.4;
   }
 
   .fact dt {
-    color: var(--muted);
+    font-size: var(--size-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-dark);
   }
 
   .fact dd {
-    margin-top: var(--space-4);
+    margin-top: var(--space-8);
     font-weight: 500;
   }
 
-  /* The artwork sets its own height so the whole composition shows. */
   .shot {
-    margin-top: var(--space-32);
-    background: var(--panel);
-    border-radius: var(--radius-card);
-    overflow: hidden;
+    margin-top: var(--space-48);
   }
 
-  .shot:not(:has(img)) {
-    display: none;
+  .shot :global(img) {
+    width: 100%;
+    height: auto;
   }
 
   .highlight {
-    margin-top: var(--space-32);
-    border-left: 2px solid var(--crimson);
-    padding-left: var(--space-16);
+    margin-top: var(--space-48);
+    border-left: 2px solid var(--red);
+    padding-left: var(--space-24);
     font-family: var(--font-display);
-    font-style: italic;
-    font-size: var(--size-subhead);
-    line-height: 1.5;
-    max-width: 52ch;
+    font-weight: 500;
+    font-size: var(--size-entry);
+    line-height: 1.35;
+    color: var(--black);
   }
 
+  /* Markdown H2s get the connector rule drawn in CSS, matching the
+     Connector component: a 2px line from the left margin, ending in an 8px
+     node 64px into the grid. */
   .body :global(h2) {
-    margin-top: var(--space-48);
+    position: relative;
+    margin-top: var(--space-64);
+    padding-top: var(--space-32);
+  }
+
+  .body :global(h2)::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: calc(-1 * var(--edge));
+    width: calc(var(--edge) + 60px);
+    height: 2px;
+    background: var(--red);
+  }
+
+  .body :global(h2)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 56px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
   }
 
   .body :global(p) {
     margin-top: var(--space-16);
   }
 
-  /* Editorial photo placed in a case study body as raw HTML. Shown at its
-     natural ratio with the card radius, no border, overlay, or filter. */
+  .body :global(.quote) {
+    margin-top: var(--space-48);
+  }
+
+  /* Editorial photo placed in a case study body as raw HTML. Natural
+     ratio, square corners, no border, overlay, or filter. */
   .body :global(.photo) {
     margin-top: var(--space-32);
   }
@@ -177,41 +219,36 @@ const facts = [
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-card);
   }
 
   .body :global(.photo figcaption) {
     margin-top: var(--space-12);
     font-size: var(--size-small);
     line-height: 1.5;
-    color: var(--muted);
+    color: var(--gray-dark);
   }
 
   .body :global(.photo figcaption strong) {
     display: block;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink);
   }
 
   .case-footer {
-    margin-top: var(--section-gap);
+    margin-top: var(--space-96);
     padding-top: var(--space-32);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-12) var(--space-32);
     font-size: var(--size-small);
-    color: var(--muted);
+    color: var(--gray-dark);
   }
 
   @media (min-width: 1024px) {
-    .page-intro {
-      padding-block-start: var(--space-64);
-    }
-
-    .body :global(h2) {
-      margin-top: var(--space-64);
+    .case-study {
+      padding-top: var(--space-96);
     }
   }
 </style>

@@ -1,6 +1,8 @@
 ---
-// Site header. Current page gets a 2px plum underline (BRAND.md section 7).
-// Mobile is a plain stacked menu, always visible, no JavaScript.
+// Site header: white, 72px tall, hairline bottom border. Name on the left
+// in Newsreader, four links on the right. Current page and hover get red
+// text with a 2px red underline. On phones the same four links sit in a
+// row below the name; no menu button, no JavaScript.
 const { pathname } = Astro.url;
 
 const links = [
@@ -10,23 +12,20 @@ const links = [
   { href: '/contact/', label: 'Contact' },
 ];
 
-function isCurrent(href) {
+function isCurrent(href: string) {
   if (href === '/') return pathname === '/';
   return pathname.startsWith(href.replace(/\/$/, ''));
 }
 ---
 
-<header class="canvas">
-  <div class="header-inner">
+<header class="site-header">
+  <div class="wrap header-inner">
     <a class="site-name" href="/">Erin Ankeny</a>
     <nav aria-label="Site">
       <ul>
         {links.map((link) => (
           <li>
-            <a
-              href={link.href}
-              aria-current={isCurrent(link.href) ? 'page' : undefined}
-            >
+            <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
               {link.label}
             </a>
           </li>
@@ -37,48 +36,56 @@ function isCurrent(href) {
 </header>
 
 <style>
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
   .header-inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-12) var(--space-24);
-    padding-block: var(--space-24);
+    gap: var(--space-8) var(--space-24);
+    min-height: 72px;
+    padding-block: var(--space-16);
   }
 
   .site-name {
     font-family: var(--font-display);
+    font-weight: 600;
     font-size: 1.25rem;
-    color: var(--ink);
+    line-height: 1.2;
+    color: var(--black);
   }
 
   .site-name:hover {
-    text-decoration: none;
-    color: var(--crimson);
+    color: var(--red);
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-16) var(--space-24);
+    gap: var(--space-8) var(--space-24);
     list-style: none;
     padding: 0;
   }
 
   nav a {
+    display: inline-block;
     font-size: 0.9375rem;
     font-weight: 500;
+    line-height: 1.4;
     color: var(--ink);
-    padding-block: var(--space-4);
+    text-decoration: none;
     transition: color var(--transition);
   }
 
-  nav a:hover {
-    color: var(--crimson);
-    text-decoration: none;
-  }
-
+  nav a:hover,
   nav a[aria-current='page'] {
-    box-shadow: inset 0 -2px 0 var(--crimson);
+    color: var(--red);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 </style>

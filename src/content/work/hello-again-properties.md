@@ -1,5 +1,5 @@
 ---
-title: 'Website design and development for Hello Again Properties'
+title: 'Hello Again Properties: two Wisconsin rentals'
 category: 'websites'
 kind: 'Small business website'
 organization: 'Hello Again Properties'
@@ -8,12 +8,15 @@ status: 'complete'
 link: 'https://helloagainproperties.com'
 summary: 'A website for a set of short-term rental properties in Wisconsin, with consistent branding, real photography, and a clear path to booking.'
 highlight: 'Designed, built, and maintained, with each property given its own clear picture.'
-image: '/images/art/hello-again-properties.webp'
-imageAlt: 'Arched crimson, gold, and black shapes like a row of rooftops, with ribbons flowing beneath and a golden sun above.'
-imageWidth: 1448
-imageHeight: 1086
 order: 2
-featured: false
+featured: true
+featuredOrder: 3
+# Screenshot: when public/images/work/hello-again-desktop.webp exists, add
+#   image: '/images/work/hello-again-desktop.webp'
+#   imageType: 'screenshot'
+#   imageWidth: 1600
+#   imageHeight: 1000
+#   imageAlt: 'The Hello Again Properties home page.'
 ---
 
 ## Overview

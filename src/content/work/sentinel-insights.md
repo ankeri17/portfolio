@@ -1,5 +1,5 @@
 ---
-title: 'Building operations at Sentinel Insights'
+title: 'Sentinel Insights: first employee to EVP'
 category: 'programs'
 kind: 'Executive leadership and startup operations'
 organization: 'Sentinel Insights'
@@ -9,11 +9,15 @@ status: 'complete'
 summary: 'Joined as the first employee and served as an executive vice president, helping build the operational foundation of a B2B SaaS company across product operations, customer success, marketing, and internal operations.'
 highlight: 'First employee, five years on the founding team, and a strategic advisor to three CEOs.'
 image: '/images/art/sentinel-insights.webp'
-imageAlt: 'Overlapping crimson, gold, and black circles joined by fine gold lines, like nodes in a network.'
+imageAlt: 'Abstract art: circles joined by fine gold lines like nodes in a network, representing work across product, customers, and operations.'
 imageWidth: 1448
 imageHeight: 1086
 order: 3
 featured: true
+featuredOrder: 1
+stat:
+  value: '3'
+  label: 'CEOs advised over five years on the founding team'
 ---
 
 ## Overview
@@ -32,7 +36,7 @@ As an executive vice president, I served as a strategic advisor to company leade
 
 <figure class="photo">
 <picture>
-<source type="image/webp" srcset="/images/work/tealium-digital-velocity-panel-clean-800.webp 800w, /images/work/tealium-digital-velocity-panel-clean.webp 1774w" sizes="(min-width: 1024px) 680px, 100vw">
+<source type="image/webp" srcset="/images/work/tealium-digital-velocity-panel-clean-800.webp 800w, /images/work/tealium-digital-velocity-panel-clean.webp 1774w" sizes="(min-width: 1024px) 780px, 100vw">
 <img src="/images/work/tealium-digital-velocity-panel-clean.jpg" alt="Erin Ankeny moderating a panel on stage at Tealium Digital Velocity." width="1774" height="887" loading="lazy" decoding="async">
 </picture>
 <figcaption><strong>On stage at Tealium Digital Velocity</strong> Moderating an industry panel on digital data and technology during my time at Sentinel Insights.</figcaption>

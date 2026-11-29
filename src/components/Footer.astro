@@ -1,52 +1,87 @@
 ---
-// Footer: hairline rule, then contact and links in muted 14px
-// (BRAND.md section 7). Real estate referral link lives here, per section 11.
+// Footer: charcoal band, white type, gold connector rule at the top. Three
+// columns: name and a one-line description, links, and the copyright line
+// (the only centered text on the site).
+import Connector from './Connector.astro';
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="canvas">
-  <div class="footer-inner">
-    <ul>
-      <li><a href="https://www.linkedin.com/in/erinankeny" rel="me">LinkedIn</a></li>
-      <li>
-        <a href="https://realtyconnect.net/site/erin-ankeny/">Real estate referrals</a>
-      </li>
-    </ul>
-    <p>&copy; {year} Erin Ankeny</p>
+<footer class="site-footer band-dark">
+  <div class="wrap">
+    <Connector />
+    <div class="footer-grid">
+      <div class="footer-name">
+        <p class="name">Erin Ankeny</p>
+        <p class="desc">Program and operations leader in Columbia, Maryland.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/erinankeny" rel="me">LinkedIn</a></li>
+        <li><a href="https://shophappens.com">ShopHappens</a></li>
+        <li><a href="https://realtyconnect.net/site/erin-ankeny/">Real estate referrals</a></li>
+      </ul>
+    </div>
+    <p class="copyright">&copy; {year} Erin Ankeny</p>
   </div>
 </footer>
 
 <style>
-  footer {
-    margin-top: auto;
-  }
-
-  .footer-inner {
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-12) var(--space-32);
-    padding-block: var(--space-32) var(--space-48);
-    margin-top: var(--section-gap);
+  .site-footer {
+    padding-block: var(--space-48) var(--space-32);
+    border-top: 1px solid var(--gray-dark);
     font-size: var(--size-small);
     line-height: 1.5;
-    color: var(--muted);
   }
 
-  ul {
+  .footer-grid {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--paper);
+  }
+
+  .desc {
+    margin-top: var(--space-4);
+    color: var(--rule);
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8) var(--space-24);
-    list-style: none;
-    padding: 0;
   }
 
-  a {
-    color: var(--muted);
+  .footer-links a {
+    color: var(--paper);
+    font-weight: 500;
   }
 
-  a:hover {
-    color: var(--crimson);
+  .footer-links a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .copyright {
+    margin-top: var(--space-48);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--gray-dark);
+    max-width: none;
+    text-align: center;
+    color: var(--rule);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
   }
 </style>

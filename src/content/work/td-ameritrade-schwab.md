@@ -1,5 +1,5 @@
 ---
-title: 'MarTech enablement through a major merger'
+title: 'MEDAL: tag and consent governance through the TD Ameritrade and Schwab merger'
 category: 'programs'
 kind: 'Enterprise technology program management'
 organization: 'TD Ameritrade, then Charles Schwab'
@@ -9,11 +9,15 @@ status: 'complete'
 summary: 'Coordinated enterprise MarTech delivery across engineering teams, supporting tag management, data architecture, and marketing technology initiatives through a major corporate merger.'
 highlight: 'Coordinated two engineering delivery teams through the TD Ameritrade and Charles Schwab merger, with Tealium and OneTrust rollouts spanning more than 100 digital properties.'
 image: '/images/art/schwab-martech.webp'
-imageAlt: 'Many crimson, gold, and black strands sweeping in from the left and converging into one central flow.'
+imageAlt: 'Abstract art: many strands sweeping in from the left and converging into one flow, representing the merger work.'
 imageWidth: 1448
 imageHeight: 1086
 order: 1
 featured: true
+featuredOrder: 2
+stat:
+  value: '100+'
+  label: 'digital properties brought under tag and consent governance'
 ---
 
 ## Overview
@@ -37,3 +41,10 @@ I kept the two teams' queues visible and prioritized so that stakeholders could 
 ## Outcome
 
 Delivery kept moving through the merger integration, stakeholders had a clear view of the lab's work, and the company's marketing technology practices were consistent across its properties. I received several internal awards for cross-team delivery during that time.
+
+<figure class="quote">
+<blockquote>
+<p>&ldquo;She communicates clearly, especially when things change or are unclear, and quickly answers questions.&rdquo;</p>
+</blockquote>
+<figcaption>Teammate, 2019</figcaption>
+</figure>

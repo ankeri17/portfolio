@@ -1,5 +1,5 @@
 ---
-title: 'Building and operating ShopHappens'
+title: 'ShopHappens: running a shopping site since 2007'
 category: 'websites'
 kind: 'Independent digital venture'
 organization: 'ShopHappens.com'
@@ -9,12 +9,17 @@ status: 'complete'
 link: 'https://shophappens.com'
 summary: 'An affiliate content site I have owned, built, and operated since 2007, helping people make sense of online shopping.'
 highlight: 'Nearly two decades of owning and running an independent online business.'
-image: '/images/art/shophappens.webp'
-imageAlt: 'Crimson, gold, and black ribbons flowing past a row of small tags and a golden sun.'
-imageWidth: 1448
-imageHeight: 1086
 order: 3
 featured: false
+stat:
+  value: '2007'
+  label: 'year ShopHappens launched; still running'
+# Screenshot: when public/images/work/shophappens-desktop.webp exists, add
+#   image: '/images/work/shophappens-desktop.webp'
+#   imageType: 'screenshot'
+#   imageWidth: 1600
+#   imageHeight: 1000
+#   imageAlt: 'The ShopHappens home page.'
 ---
 
 ## Overview
