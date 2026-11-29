@@ -41,3 +41,10 @@ I kept the two teams' queues visible and prioritized so that stakeholders could 
 ## Outcome
 
 Delivery kept moving through the merger integration, stakeholders had a clear view of the lab's work, and the company's marketing technology practices were consistent across its properties. I received several internal awards for cross-team delivery during that time.
+
+<figure class="quote">
+<blockquote>
+<p>&ldquo;She communicates clearly, especially when things change or are unclear, and quickly answers questions.&rdquo;</p>
+</blockquote>
+<figcaption><strong>Hannah Wohlfert</strong> Teammate, LinkedIn recommendation, 2019</figcaption>
+</figure>

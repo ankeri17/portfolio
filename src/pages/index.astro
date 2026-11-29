@@ -103,13 +103,27 @@ const stats = [
       <div class="col-text">
         <!-- TODO(Erin): one short story, five to seven sentences, in your
              own words: a project that had stalled and what you did to get
-             it moving. Optionally, a pull quote from a colleague, used with
-             their permission. Replace this whole block when it's ready. -->
+             it moving. Replace the placeholder paragraph when it's ready.
+             The quote below is verbatim from René's public LinkedIn
+             recommendation; confirm René is happy to see it here. -->
         <p class="todo">
           <strong>TODO(Erin):</strong> a short story, five to seven sentences,
           about a project that had stalled and what you did to get it moving.
-          Optional: a pull quote from a colleague, with their permission.
         </p>
+        <figure class="quote">
+          <blockquote>
+            <p>
+              &ldquo;I&rsquo;ve witnessed her turn a disjointed mess of a team into a
+              highly organized, self-motivated team with a clear vision of
+              where they&rsquo;re going.&rdquo;
+            </p>
+          </blockquote>
+          <figcaption>
+            <strong>René Morales</strong>
+            Colleague on a digital marketing program at Bayer Crop Science,
+            LinkedIn recommendation, 2022
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -222,6 +236,10 @@ const stats = [
 
   .how .grid {
     margin-top: var(--space-32);
+  }
+
+  .how .quote {
+    margin-top: var(--space-48);
   }
 
   @media (min-width: 1024px) {

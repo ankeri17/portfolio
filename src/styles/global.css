@@ -281,6 +281,43 @@ main dd a:not([class]):hover {
   background: var(--paper);
 }
 
+/* Colleague quote: verbatim excerpts from LinkedIn recommendations. A 2px
+   red rule on the left, Newsreader for the words, name and context below.
+   Works in .astro pages and as raw HTML in case study markdown. */
+
+.quote {
+  margin: 0;
+  border-left: 2px solid var(--red);
+  padding-left: var(--space-24);
+  max-width: var(--measure);
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote blockquote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--size-entry);
+  line-height: 1.35;
+  color: var(--black);
+}
+
+.quote figcaption {
+  margin-top: var(--space-16);
+  font-size: var(--size-small);
+  line-height: 1.4;
+  color: var(--gray-dark);
+}
+
+.quote figcaption strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* Forms (Contact page). Control borders use --gray-mid so they meet the
    3:1 non-text contrast minimum; --rule would not. */
 
