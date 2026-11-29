@@ -46,5 +46,5 @@ Delivery kept moving through the merger integration, stakeholders had a clear vi
 <blockquote>
 <p>&ldquo;She communicates clearly, especially when things change or are unclear, and quickly answers questions.&rdquo;</p>
 </blockquote>
-<figcaption><strong>Hannah Wohlfert</strong> Teammate, LinkedIn recommendation, 2019</figcaption>
+<figcaption>Teammate, 2019</figcaption>
 </figure>

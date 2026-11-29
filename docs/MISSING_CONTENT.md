@@ -28,7 +28,7 @@ The brief's dates were used on the site because it is sourced from uploaded reco
 Search the repo for `TODO(Erin)` to find each one. Visible placeholders render in a dashed red box so they can't ship unnoticed.
 
 - **Home hero headline.** The spec asks for a new line from Erin's throughline. The approved October headline stays until then (comment in `src/pages/index.astro`).
-- **Home, How I work (03).** One short story, five to seven sentences, about a stalled project. Visible placeholder. The colleague quote below it is now in (René Morales).
+- **Home, How I work (03).** One short story, five to seven sentences, about a stalled project. Visible placeholder. An anonymized colleague quote sits below it.
 - **About, Technology and AI.** Confirm the three projects named (this site, the Watercooler Arcade, a portfolio prototype), say what the Arcade is, and add one thing decided or rewritten by hand. Visible placeholder.
 - **Hello Again title.** Confirm the number of properties so the title can say "two Wisconsin rentals" or similar. Add a stat only if verified.
 - **BLB Renovations summary.** One or two sentences on the site.
@@ -46,15 +46,12 @@ Search the repo for `TODO(Erin)` to find each one. Visible placeholders render i
 
 ## Colleague quotes (added November 2026)
 
-Verbatim excerpts from public LinkedIn recommendations Erin shared. Spec section 9 asks for permission before using a colleague's words, so check with each person.
+Verbatim excerpts from LinkedIn recommendations, anonymized at Erin's request: no names, only the relationship and year. Keep any future quotes the same way.
 
-| Quote from | Where | Recommendation date |
+| Quote | Where | Caption |
 |---|---|---|
-| René Morales | Home, How I work | August 2022 (Bayer Crop Science program) |
-| Hannah Wohlfert | MEDAL case study, end | December 2019 |
-| Paul Shaklan | Gloto case study, end | June 2016 |
+| "Turn a disjointed mess of a team into..." | Home, How I work | Colleague on a digital marketing program at Bayer Crop Science, 2022 |
+| "She communicates clearly..." | MEDAL case study, end | Teammate, 2019 |
+| "Erin earned the trust of her coworkers..." | Gloto case study, end | Colleague at Gloto, 2016 |
 
-Not used yet:
-- **Adam Y. (2025, agile coaching).** Strong fit for About, but only the initial shows in the screenshot. Needs his full name and which engagement it was.
-- **Stephanie Lawson (2014).** The text was cut off in the screenshot.
-- Paul's recommendation names NBC, YouTube, Turner Sports, and Wyndham as Gloto clients. The site lists Marvel, the NBA, NBCUniversal, Wyndham Worldwide, and Google, from the October brief. Both can be true; nothing was changed.
+Not used yet: a 2025 recommendation about agile coaching (a good fit for About) and a 2014 one whose text was cut off.

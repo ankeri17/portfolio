@@ -40,5 +40,5 @@ I supported digital delivery for clients including Marvel, the NBA, NBCUniversal
 <blockquote>
 <p>&ldquo;Erin earned the trust of her coworkers, and developed robust relationships with customers. These relationships cemented customers&rsquo; positive impressions of Gloto and translated directly to future work.&rdquo;</p>
 </blockquote>
-<figcaption><strong>Paul Shaklan</strong> Colleague at Gloto, LinkedIn recommendation, 2016</figcaption>
+<figcaption>Colleague at Gloto, 2016</figcaption>
 </figure>
