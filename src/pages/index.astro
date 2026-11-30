@@ -13,12 +13,32 @@ const featured = (
   await getCollection('work', (entry) => entry.data.featured && entry.data.status === 'complete')
 ).sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99));
 
+// Four working principles for How I work (03), approved November 2026.
+const principles = [
+  {
+    title: 'See the whole system.',
+    body: 'Before changing anything, I map the dependencies, constraints, and people the work touches.',
+  },
+  {
+    title: 'Make ownership and decisions clear.',
+    body: "Every priority has an owner and a way to get decided, so work doesn't stall waiting for someone to make the call.",
+  },
+  {
+    title: 'Build processes teams keep using.',
+    body: 'Enough structure to support delivery, and nothing a team will drop a month later.',
+  },
+  {
+    title: 'Connect people and perspectives.',
+    body: 'I bring business, technical, customer, and leadership views into one conversation and get them to a shared plan.',
+  },
+];
+
 // Facts only, each traceable to a work entry or Erin's background brief.
 const stats = [
   { value: '20+', label: 'years leading programs and operations' },
-  { value: '100+', label: 'digital properties brought under tag and consent governance at MEDAL' },
+  { value: '100+', label: 'digital properties brought under tag and consent governance at TD Ameritrade' },
   { value: '1st', label: 'employee at Sentinel Insights, later executive vice president' },
-  { value: '2007', label: 'the year ShopHappens launched; still running' },
+  { value: '2007', label: 'the year my shopping and deals site, ShopHappens, launched' },
 ];
 ---
 
@@ -92,6 +112,14 @@ const stats = [
 
   <section class="band wrap how" aria-labelledby="how-i-work">
     <SectionHead id="how-i-work" number="03" title="How I work" />
+    <dl class="principles">
+      {principles.map((item) => (
+        <div class="principle">
+          <dt>{item.title}</dt>
+          <dd>{item.body}</dd>
+        </div>
+      ))}
+    </dl>
     <div class="grid">
       <div class="col-text">
         <!-- A verbatim, anonymized excerpt from a LinkedIn
@@ -220,9 +248,40 @@ const stats = [
   }
 
   .how .grid {
-    margin-top: var(--space-32);
+    margin-top: var(--space-48);
   }
 
+  /* Principles: styled like the About approach items. One column on
+     phones, two on tablet, four across on desktop. */
+  .principles {
+    margin-top: var(--space-32);
+    display: grid;
+    gap: var(--space-32) var(--gutter);
+  }
+
+  .principle {
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--rule);
+  }
+
+  .principle dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--size-entry);
+    line-height: 1.25;
+    color: var(--black);
+  }
+
+  .principle dd {
+    margin-top: var(--space-12);
+    color: var(--gray-dark);
+  }
+
+  @media (min-width: 768px) {
+    .principles {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 
   @media (min-width: 1024px) {
     .hero-band {
@@ -240,7 +299,8 @@ const stats = [
       margin: 0;
     }
 
-    .stats {
+    .stats,
+    .principles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }

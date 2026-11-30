@@ -12,4 +12,4 @@ caseStudy: false
 # set status: 'complete' and add `link` (and a screenshot, if he agrees).
 ---
 
-A portfolio and booking site for a North Dakota photographer who leads workshops to prairie churches, abandoned farmsteads, and night skies. I'm designing and building it, and making his workshops easy to find and book.
+A portfolio and workshop site for a North Dakota photographer who leads small groups to prairie churches, abandoned farmsteads, and night skies. I'm designing and building it on Squarespace, and teaching him to run it himself once it's live.

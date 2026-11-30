@@ -6,8 +6,8 @@ organization: 'Hello Again Properties'
 role: 'Website design, development, and maintenance'
 status: 'complete'
 link: 'https://helloagainproperties.com'
-summary: 'A website for a set of short-term rental properties in Wisconsin, with consistent branding, real photography, and a clear path to booking.'
-highlight: 'Designed, built, and maintained, with each property given its own clear picture.'
+summary: 'A website for two short-term rental properties in Wisconsin, with consistent branding, real photography, and a clear path to booking.'
+highlight: 'Designed, built, and maintained, with each property given its own page.'
 order: 2
 featured: true
 featuredOrder: 3
@@ -25,7 +25,7 @@ Hello Again Properties rents short-term stays in Wisconsin. I designed, built, a
 
 ## Challenge
 
-Guests choosing a short-term rental want to know what a place actually feels like, and they want to reach the booking step without hunting for it. With several properties under one brand, the site also had to keep them distinct without feeling like separate businesses.
+Guests choosing a short-term rental want to know what a place actually feels like, and they want to reach the booking step without hunting for it. With two properties under one brand, the site also had to keep them distinct without feeling like separate businesses.
 
 ## My role
 

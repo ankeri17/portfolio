@@ -13,7 +13,7 @@ import ClosingBand from '../components/ClosingBand.astro';
 const approach = [
   {
     title: 'Make the work and the decisions visible',
-    body: 'At MEDAL, I kept two engineering teams\' queues visible and prioritized, so stakeholders could see what was in flight and what was waiting, and the engineers could finish work without constant interruption.',
+    body: 'At TD Ameritrade, I kept two engineering teams\' queues visible and prioritized, so stakeholders could see what was in flight and what was waiting, and the engineers could finish work without constant interruption.',
   },
   {
     title: 'Do the work when the moment needs it',
@@ -30,7 +30,7 @@ const timeline = [
     years: '2026 to present',
     title: 'Technical program manager',
     org: 'Red Hat',
-    note: 'Current role.',
+    note: 'Marketing organization. Supports the Drupal content management platform team and the Adobe Launch tag management team, covering the event-driven data layer, TrustArc consent management, Adobe Customer Journey Analytics, and other third-party tags. Helping the digital experience group in marketing engineering baseline and measure AI adoption.',
   },
   {
     years: '2021 to 2026',
@@ -95,7 +95,7 @@ const timeline = [
     years: '2007 to present',
     title: 'Founder and operator',
     org: 'ShopHappens.com',
-    note: 'An affiliate content site, built and run end to end.',
+    note: 'A shopping and deals site, built and run end to end.',
     link: '/work/shophappens/',
   },
 ];
@@ -246,8 +246,8 @@ const community = [
     </figure>
   </section>
 
-  <section class="band wrap" aria-labelledby="highlights-heading">
-    <SectionHead id="highlights-heading" title="Career highlights" />
+  <section class="band wrap" aria-labelledby="experience-heading">
+    <SectionHead id="experience-heading" title="Experience" />
     <div class="grid">
       <p class="col-text">
         I started as a technical writer, turning what engineers build into
@@ -255,6 +255,7 @@ const community = [
         from program leadership to running a startup's operations, has
         depended on that skill.
       </p>
+      <p class="col-text follow">Roles with a case study link to the full story.</p>
     </div>
     <ol class="timeline">
       {timeline.map((item) => (
@@ -272,11 +273,12 @@ const community = [
     </ol>
     <div class="grid">
       <p class="col-text parallel">
-        Alongside those roles I've worked as a consultant for an insurance
-        agency, Knights of Columbus Insurance through the Callaway Agency,
-        from 2016 to 2024, and in real estate since 2016, first as a licensed
+        While at Sentinel Insights, I also took on contract roles at Humana
+        and, through Project 3 Consulting, at Bayer Crop Science. Alongside
+        those roles I've worked as a consultant for Knights of Columbus
+        Insurance from 2016 to 2024, and in real estate since 2016, first as a licensed
         realtor with Weichert and since 2021 as a relocation specialist with
-        License Park Realty.
+        Realty Connect, which operates in Maryland as License Park Realty.
       </p>
     </div>
   </section>
@@ -345,12 +347,12 @@ const community = [
         <p>
           <strong><a href="https://watercooler-arcade.lovable.app">The Watercooler Arcade</a>.</strong>{' '}
           Team-bonding games for remote teams, built with Lovable as part of
-          SheBuilds. It was inspired by the engagement activities I ran for my
-          teams back in 2020, when my team went remote.
+          SheBuilds. It was inspired by the engagement activities I ran in 2020,
+          when my team went remote.
         </p>
         <p>
           <strong><a href="https://shophappens.com">ShopHappens</a>.</strong>{' '}
-          The shopping blog I've run since 2007, which was moved off of
+          The shopping and deals site I've run since 2007, which was moved off of
           WordPress to a fully custom static site with Claude Code.
         </p>
       </div>
@@ -462,6 +464,10 @@ const community = [
 
   .parallel {
     color: var(--gray-dark);
+  }
+
+  .follow {
+    margin-top: var(--space-16);
   }
 
   .education {
