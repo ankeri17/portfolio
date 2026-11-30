@@ -307,6 +307,27 @@ const community = [
         grow, and succeed.
       </p>
     </div>
+    <figure class="community-photo">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/work/measurecamp-dc-presenting-800.webp 800w, /images/work/measurecamp-dc-presenting.webp 1600w"
+          sizes="(min-width: 1024px) 780px, 100vw"
+        />
+        <img
+          src="/images/work/measurecamp-dc-presenting.jpg"
+          alt="Erin Ankeny seated beside a projection screen showing a slide titled The Overlooked Pillar: People, about executive sponsorship, cross-functional representation, clear roles, and culture in governance"
+          width="1600"
+          height="1222"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>
+        <strong>Presenting at MeasureCamp DC</strong>
+        A session on the people side of governance.
+      </figcaption>
+    </figure>
     {community.map((group) => (
       <div class="community-group">
         <h3 class="eyebrow eyebrow-red">{group.heading}</h3>
@@ -482,6 +503,30 @@ const community = [
     font-weight: 600;
   }
 
+  /* MeasureCamp DC photo: same treatment as the case study photos. */
+  .community-photo {
+    margin-top: var(--space-32);
+  }
+
+  .community-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .community-photo figcaption {
+    margin-top: var(--space-12);
+    font-size: var(--size-small);
+    line-height: 1.5;
+    color: var(--gray-dark);
+  }
+
+  .community-photo figcaption strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
   .community-group {
     margin-top: var(--space-32);
   }
@@ -546,6 +591,10 @@ const community = [
 
     .community {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .community-photo {
+      max-width: calc(8 / 12 * 100%);
     }
 
     .timeline-years {
