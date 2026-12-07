@@ -1,59 +1,56 @@
 ---
 // A work entry as an offset row, not a boxed card. Text on the left
-// (columns 1 to 5), image on the right (columns 7 to 12). With `flip`, the
-// sides swap; the Work page alternates, Home keeps images right. With no
-// image, the text takes columns 1 to 8.
+// (columns 1 to 5), media on the right (columns 7 to 12). With `flip`, the
+// sides swap; the Work page alternates, Home keeps media right. With no
+// media, the text takes columns 1 to 8. On phones the media follows the
+// text.
 //
-// Screenshots get the hairline frame and soft shadow; abstract art is
-// borderless with square corners, cropped to 4:3. On phones the image
-// follows the text.
+// Media keeps its natural proportions; nothing is cropped to fit. Photos
+// are square-cornered and unframed; screenshots and composites get the
+// hairline frame and are never shown wider than their own pixels. An entry
+// with a testimonial and no image gets a live-text quote panel instead.
+import type { CollectionEntry } from 'astro:content';
 import ArtImage from './ArtImage.astro';
 
 interface Props {
-  id: string;
-  title: string;
-  kind: string;
-  summary: string;
-  years?: string;
-  status?: 'complete' | 'in-progress';
-  caseStudy?: boolean;
-  link?: string;
-  image?: string;
-  imageAlt?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  imageType?: 'art' | 'screenshot';
-  stat?: { value: string; label: string };
+  entry: CollectionEntry<'work'>;
   flip?: boolean;
 }
 
+const { entry, flip = false } = Astro.props;
+const { id } = entry;
 const {
-  id,
   title,
   kind,
   summary,
   years,
-  status = 'complete',
-  caseStudy = true,
+  status,
+  caseStudy,
   link,
   image,
   imageAlt,
-  imageWidth = 1600,
-  imageHeight = 1000,
-  imageType = 'art',
+  imageWidth,
+  imageHeight,
+  imageType,
   stat,
-  flip = false,
-} = Astro.props;
+  testimonial,
+  focus,
+  organization,
+} = entry.data;
 
 const meta = status === 'in-progress' ? 'In progress' : years;
+const hasMedia = Boolean(image || testimonial);
 ---
 
-<article class:list={['entry', 'grid', { flip, 'no-image': !image }]} id={id}>
+<article class:list={['entry', 'grid', { flip, 'no-image': !hasMedia }]} id={id}>
   <div class="entry-text">
     <p class="eyebrow eyebrow-red">{kind}</p>
     <h3>{title}</h3>
     {meta && <p class="meta tabular">{meta}</p>}
     <p class="summary">{summary}</p>
+    {focus && (
+      <p class="focus"><span class="focus-label">Focus</span> {focus}</p>
+    )}
     {stat && (
       <p class="stat">
         <span class="stat-value tabular">{stat.value}</span>
@@ -72,18 +69,28 @@ const meta = status === 'in-progress' ? 'In progress' : years;
       </p>
     ) : null}
   </div>
-  {image && (
-    <div class:list={['entry-media', imageType === 'screenshot' ? 'frame' : 'art-crop']}>
+  {image ? (
+    <div
+      class:list={['entry-media', `media-${imageType}`, { frame: imageType !== 'photo' }]}
+      style={`max-width: ${imageWidth}px`}
+    >
       <ArtImage
         src={image}
         alt={imageAlt ?? ''}
         width={imageWidth}
         height={imageHeight}
-        fit={imageType === 'art' ? 'cover' : 'natural'}
         sizes="(min-width: 1024px) 580px, 100vw"
       />
     </div>
-  )}
+  ) : testimonial ? (
+    <figure class="entry-media testimonial-card">
+      {organization && <p class="testimonial-label">{organization}</p>}
+      <blockquote>
+        <p>&ldquo;{testimonial.quote}&rdquo;</p>
+      </blockquote>
+      <figcaption>{testimonial.attribution}</figcaption>
+    </figure>
+  ) : null}
 </article>
 
 <style>
@@ -142,9 +149,58 @@ const meta = status === 'in-progress' ? 'In progress' : years;
     margin-top: var(--space-32);
   }
 
-  /* Abstract art: 4:3 on desktop, sharp corners, no border or shadow. */
-  .art-crop {
-    aspect-ratio: 4 / 3;
+  .focus {
+    margin-top: var(--space-16);
+    font-size: var(--size-small);
+    line-height: 1.5;
+    color: var(--gray-dark);
+  }
+
+  .focus-label {
+    margin-right: var(--space-4);
+    font-size: var(--size-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Testimonial panel: the image slot for work with no artifact to show.
+     A dark charcoal panel, as on the site's dark bands: paper text, gold
+     rule. Live text, never an image. */
+  .testimonial-card {
+    margin: var(--space-32) 0 0;
+    padding: var(--space-48) var(--space-32);
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 2px solid var(--gold);
+  }
+
+  .testimonial-label {
+    font-size: var(--size-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .testimonial-card blockquote {
+    margin: var(--space-16) 0 0;
+  }
+
+  .testimonial-card blockquote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--size-heading);
+    line-height: 1.2;
+    color: var(--paper);
+  }
+
+  .testimonial-card figcaption {
+    margin-top: var(--space-24);
+    font-size: var(--size-small);
+    font-weight: 500;
+    color: var(--rule);
   }
 
   @media (min-width: 1024px) {

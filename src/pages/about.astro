@@ -25,6 +25,8 @@ const approach = [
 // numerals; month-level dates live in the case studies. Dates and titles are from Erin's
 // verified background (October 2026). Overlapping roles are shown as they
 // were; consulting ran alongside Sentinel Insights for most of those years.
+// `alongside` marks consulting, contract, and independent work that ran in
+// parallel with primary employment, so the overlap reads as intended.
 const timeline = [
   {
     years: '2026 to present',
@@ -43,12 +45,15 @@ const timeline = [
     years: '2021 to 2025',
     title: 'Principal consultant',
     org: 'Project 3 Consulting',
+    alongside: 'Consulting',
     note: 'Program and project management, agile and digital transformation, marketing technology, web development, and process improvement. Engagements included enterprise agile coaching for a digital marketing technology program at Bayer Crop Science.',
   },
   {
     years: '2024 to 2025',
     title: 'Agile coach, marketing operations transformation',
     org: 'Humana',
+    alongside: 'Contract',
+    link: '/work/humana/',
     note: 'Supported the launch of four new agile pods and coached ten more, along with product owners, Scrum Masters, and leaders. Built communities of practice, playbooks, and working agreements, and delivered training that reached more than 150 people.',
   },
   {
@@ -69,6 +74,7 @@ const timeline = [
     years: '2017 to 2024',
     title: 'Marketing consultant',
     org: 'Inside Out Home Inspector',
+    alongside: 'Consulting',
     note: 'Branding, social media, and marketing strategy for a family-owned home inspection business.',
     link: '/work/inside-out-home-inspector/',
   },
@@ -95,7 +101,8 @@ const timeline = [
     years: '2007 to present',
     title: 'Founder and operator',
     org: 'ShopHappens.com',
-    note: 'A shopping and deals site, built and run end to end.',
+    alongside: 'Independent',
+    note: 'A consumer education and information-sharing site, built and run end to end.',
     link: '/work/shophappens/',
   },
 ];
@@ -174,19 +181,17 @@ const community = [
         understandable and manageable.
       </p>
     </div>
-    <figure class="intro-photo">
-      <img
-        src="/images/work/presenting.webp"
-        srcset="/images/work/presenting-800.webp 800w, /images/work/presenting.webp 1080w"
-        sizes="(min-width: 1024px) 580px, 100vw"
-        alt="Erin Ankeny speaking at a podium beside a large projection screen in a conference room"
-        width="1080"
-        height="720"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-      />
-    </figure>
+    <nav class="on-page" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ul>
+        <li><a href="#intro-heading">What I do</a></li>
+        <li><a href="#approach-heading">Approach</a></li>
+        <li><a href="#experience-heading">Experience</a></li>
+        <li><a href="#education-heading">Education</a></li>
+        <li><a href="#community-heading">Community</a></li>
+        <li><a href="#ai-heading">Technology and AI</a></li>
+      </ul>
+    </nav>
   </header>
 
   <section class="band wrap" aria-labelledby="intro-heading">
@@ -255,12 +260,18 @@ const community = [
         from program leadership to running a startup's operations, has
         depended on that skill.
       </p>
-      <p class="col-text follow">Roles with a case study link to the full story.</p>
+      <p class="col-text follow">
+        Roles marked consulting, contract, or independent ran alongside my
+        primary employment. Roles with a case study link to the full story.
+      </p>
     </div>
     <ol class="timeline">
       {timeline.map((item) => (
         <li class="timeline-item grid">
-          <p class="timeline-years tabular">{item.years}</p>
+          <p class="timeline-years">
+            <span class="tabular">{item.years}</span>
+            {item.alongside && <span class="timeline-tag">{item.alongside}</span>}
+          </p>
           <div class="timeline-body">
             <h3 class="timeline-title">{item.title}</h3>
             <p class="timeline-org">
@@ -373,7 +384,7 @@ const community = [
         </p>
         <p>
           <strong><a href="https://shophappens.com">ShopHappens</a>.</strong>{' '}
-          The shopping and deals site I've run since 2007, which was moved off of
+          The consumer education site I've run since 2007, which was moved off of
           WordPress to a fully custom static site with Claude Code.
         </p>
       </div>
@@ -395,13 +406,23 @@ const community = [
     line-height: 1.5;
   }
 
-  .intro-photo {
-    margin-top: var(--space-32);
+  /* Typography-led intro: no photo. A compact list of jump links sits
+     under the lede, separated by a hairline. */
+  .on-page {
+    margin-top: var(--space-48);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--rule);
   }
 
-  .intro-photo img {
-    width: 100%;
-    height: auto;
+  .on-page ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-12) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-24);
+    font-size: var(--size-small);
+    font-weight: 500;
   }
 
   .prose p + p,
@@ -474,6 +495,16 @@ const community = [
   .timeline-org {
     margin-top: var(--space-4);
     font-weight: 500;
+  }
+
+  .timeline-tag {
+    display: block;
+    margin-top: var(--space-4);
+    font-size: var(--size-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-dark);
   }
 
   .timeline-note {
@@ -572,13 +603,9 @@ const community = [
       padding-top: var(--space-96);
     }
 
-    .intro-text {
-      grid-column: 1 / span 6;
-    }
-
-    .intro-photo {
-      grid-column: 7 / span 6;
-      margin-top: 0;
+    .intro-text,
+    .on-page {
+      grid-column: 1 / span 8;
     }
 
     .approach {

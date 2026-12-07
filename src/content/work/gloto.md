@@ -1,40 +1,48 @@
 ---
-title: 'Gloto: from client services director to EVP'
+title: 'Gloto: from client delivery to executive leadership'
 category: 'programs'
-kind: 'Startup operations and client delivery'
+kind: 'Executive leadership and client delivery'
 organization: 'Gloto'
 role: 'Director of client services, then executive vice president and operations manager'
 years: '2012 to 2016'
 status: 'complete'
-summary: 'Led client services and later executive operations for a technology startup delivering custom web and mobile products for nationally recognized brands.'
-highlight: 'Clients included Marvel, the NBA, NBCUniversal, Wyndham Worldwide, and Google.'
-image: '/images/art/gloto.webp'
-imageAlt: 'Abstract art: ribbons weaving through circles and small connected nodes, representing client work across many brands.'
-imageWidth: 1448
-imageHeight: 1086
-order: 2
+summary: 'Led client services and project delivery for a small technical services company, then stepped into executive leadership after a 2014 restructuring and served as executive vice president.'
+highlight: 'Clients included Marvel, the NBA, NBCUniversal, YouTube, Turner Sports, Google, and Wyndham Worldwide.'
+# No image: Gloto is represented by a live-text testimonial, never an
+# illustration or a reconstructed logo. Quotes are verbatim, role-only
+# excerpts, published with Erin's permission (December 2026).
+testimonial:
+  quote: 'Erin is a top-notch communicator and organizer'
+  detailQuote: 'Erin clearly defined employee responsibilities and spearheaded a positive cultural shift that resulted in employees taking personal ownership of the projects they worked.'
+  attribution: 'VP of Engineering, Gloto'
+order: 4
 featured: false
 ---
 
 ## Overview
 
-Gloto developed custom websites, mobile experiences, and applications for nationally recognized brands. I joined in January 2012 as director of client services and project manager, and in May 2014 I moved into executive operational leadership as executive vice president and operations manager, a role I held until June 2016.
+Gloto was a small technical services company that built custom websites, mobile experiences, and applications for nationally recognized brands.
+
+I joined in January 2012 as director of client services and project manager, the connection between customers and the engineering team. I managed customer requests, coordinated project delivery, and built the trusted client relationships that brought repeat business.
+
+Following a major organizational restructuring in 2014, I was asked to step into executive leadership. From May 2014 until June 2016 I served as executive vice president and operations manager.
 
 ## Challenge
 
-Delivering custom digital products required continuous coordination between clients, engineering teams, and company leadership. As the business grew and took on more enterprise accounts at once, operational consistency became increasingly important.
+The transition meant addressing longstanding organizational challenges while keeping client relationships strong and technical delivery on track.
 
-## My role
+## My contributions
 
-I managed client relationships and project delivery, connecting customer requirements with technical teams and leadership. I also supported the user interface, user experience, and usability testing work that shaped what we built. As EVP, I took on broader responsibility for the company's daily operations, processes, and organizational effectiveness across the software development lifecycle.
+- Bridged customer needs and engineering execution.
+- Built trusted client relationships that led to future engagements.
+- Coordinated project delivery and customer requests, from scoping through release.
+- Established clearer employee roles and responsibilities.
+- Led a cultural shift that encouraged individual ownership of projects.
+- Supported the business through a significant organizational transition.
 
-## Approach
+## Leadership through change
 
-I established clearer delivery practices, introduced agile ways of working, maintained client communication so that nobody was surprised, and helped coordinate projects from scoping through release.
-
-## Outcome
-
-I supported digital delivery for clients including Marvel, the NBA, NBCUniversal, Wyndham Worldwide, and Google, while helping strengthen the operational practices needed to support multiple enterprise accounts at the same time.
+My time at Gloto shaped my approach to operational leadership: establish clarity, build trust across technical and non-technical teams, and create an environment where people feel accountable for their work.
 
 <figure class="quote">
 <blockquote>

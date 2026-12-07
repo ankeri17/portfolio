@@ -1,10 +1,11 @@
 # Open questions for Erin
 
-Everything from the October brief and the November 2026 visual spec is resolved. Two items remain.
+Everything from the October brief, the November 2026 visual spec, and the December 2026 visual refresh is resolved except the items below.
 
 ## Still to do when ready
 
-- **Photographer site.** When the site is live and the photographer okays the link, set `status: 'complete'` and add `link` in `src/content/work/photographer-site.md`. This is the only `TODO(Erin)` left in the code.
+- **49th Parallel Photography.** When the site is live, set `status: 'complete'` and add `link` in `src/content/work/photographer-site.md`. This is the only `TODO(Erin)` left in the code. If the photographer objects to the screenshot, remove the `image` fields.
+- **Humana toolkit hero.** The current composite hides step 3 under the playbook card. Replace `public/images/work/humana-toolkit-hero.webp` (and its `-800` copy) with a corrected version at the same size.
 - **Contact form delivery.** Send a test message on the deployed site and confirm it arrives in the Netlify dashboard and by email. Enable form detection in Netlify if it doesn't.
 
 ## Colleague quotes
@@ -17,3 +18,5 @@ Verbatim excerpts from LinkedIn recommendations, anonymized at Erin's request: n
 | "She has a rare talent for communication..." | About, after How I approach the work | Product owner at Humana, 2025 |
 | "She communicates clearly..." | MEDAL case study, end | Teammate, 2019 |
 | "Erin earned the trust of her coworkers..." | Gloto case study, end | Colleague at Gloto, 2016 |
+| "Erin is a top-notch communicator and organizer" | Gloto card (Work) | VP of Engineering, Gloto |
+| "Erin clearly defined employee responsibilities..." | Gloto case study, lead panel | VP of Engineering, Gloto |

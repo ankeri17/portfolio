@@ -5,9 +5,11 @@ import ArtImage from '../../components/ArtImage.astro';
 
 // Case study page, one per work entry with `caseStudy: true`. The entry's
 // markdown body carries the five sections (Overview, Challenge, My role,
-// Approach, Outcome) as h2 headings; this template adds the header, the
-// facts block, the image, and the highlight. Screenshots get the hairline
-// frame; the three kept art pieces are borderless with square corners.
+// Approach, Outcome, or the headings that fit the story) as h2 headings;
+// this template adds the header, the facts block, the lead media, and the
+// highlight. Lead media is `detailImage`, else `image`, else the dark
+// testimonial panel. Photos are unframed; screenshots and composites get
+// the hairline frame and never show wider than their own pixels.
 
 export async function getStaticPaths() {
   const entries = await getCollection('work', (entry) => entry.data.caseStudy);
@@ -18,13 +20,19 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 
-const areaLabel = d.category === 'programs' ? 'Programs and operations' : 'Websites and marketing';
+const areaLabel = d.category === 'programs' ? 'Programs and operations' : 'Digital experiences and marketing';
+
+const lead = d.detailImage ?? (d.image
+  ? { src: d.image, alt: d.imageAlt ?? '', width: d.imageWidth, height: d.imageHeight, caption: d.imageCaption }
+  : undefined);
+const leadFramed = d.imageType !== 'photo';
 
 const facts = [
   { label: 'Organization', value: d.organization },
   { label: 'Role', value: d.role },
   { label: 'Years', value: d.years },
   { label: 'Status', value: d.status === 'in-progress' ? 'In progress' : undefined },
+  { label: 'Focus', value: d.focus },
 ].filter((f) => f.value);
 
 ---
@@ -42,6 +50,11 @@ const facts = [
         <h1>{d.title}</h1>
         <p class="summary">{d.summary}</p>
       </div>
+      {d.logo && (
+        <div class="logo">
+          <img src={d.logo.src} alt={d.logo.alt} width={d.logo.width} height={d.logo.height} />
+        </div>
+      )}
     </header>
 
     {facts.length > 0 && (
@@ -67,18 +80,28 @@ const facts = [
       </dl>
     )}
 
-    {d.image && (
-      <figure class:list={['shot', { frame: d.imageType === 'screenshot' }]}>
-        <ArtImage
-          src={d.image}
-          alt={d.imageAlt ?? ''}
-          width={d.imageWidth}
-          height={d.imageHeight}
-          loading="eager"
-          sizes="(min-width: 1248px) 1200px, 100vw"
-        />
+    {lead ? (
+      <figure class="shot" style={`max-width: ${lead.width}px`}>
+        <div class:list={{ frame: leadFramed }}>
+          <ArtImage
+            src={lead.src}
+            alt={lead.alt}
+            width={lead.width}
+            height={lead.height}
+            loading="eager"
+            sizes={`(min-width: 1248px) ${Math.min(lead.width, 1200)}px, 100vw`}
+          />
+        </div>
+        {lead.caption && <figcaption>{lead.caption}</figcaption>}
       </figure>
-    )}
+    ) : d.testimonial ? (
+      <figure class="testimonial">
+        <blockquote>
+          <p>&ldquo;{d.testimonial.detailQuote ?? d.testimonial.quote}&rdquo;</p>
+        </blockquote>
+        <figcaption>{d.testimonial.attribution}</figcaption>
+      </figure>
+    ) : null}
 
     <div class="grid">
       <div class="col-text">
@@ -158,6 +181,52 @@ const facts = [
   .shot :global(img) {
     width: 100%;
     height: auto;
+  }
+
+  .shot figcaption {
+    margin-top: var(--space-12);
+    font-size: var(--size-small);
+    line-height: 1.5;
+    color: var(--gray-dark);
+  }
+
+  .logo {
+    margin-top: var(--space-32);
+  }
+
+  .logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Testimonial lead: dark charcoal panel with paper text and a gold rule,
+     the same treatment as the site's dark bands. Live text. */
+  .testimonial {
+    margin: var(--space-48) 0 0;
+    padding: var(--space-64) var(--space-32);
+    background: var(--ink);
+    border-top: 2px solid var(--gold);
+  }
+
+  .testimonial blockquote {
+    margin: 0;
+    max-width: 30em;
+  }
+
+  .testimonial blockquote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--size-heading);
+    line-height: 1.25;
+    color: var(--paper);
+  }
+
+  .testimonial figcaption {
+    margin-top: var(--space-24);
+    font-size: var(--size-small);
+    font-weight: 500;
+    color: var(--rule);
   }
 
   .highlight {
@@ -249,6 +318,20 @@ const facts = [
   @media (min-width: 1024px) {
     .case-study {
       padding-top: var(--space-96);
+    }
+
+    .page-intro {
+      align-items: end;
+    }
+
+    .logo {
+      grid-column: 10 / span 3;
+      justify-self: end;
+      margin-top: 0;
+    }
+
+    .testimonial {
+      padding: var(--space-96) var(--space-64);
     }
   }
 </style>

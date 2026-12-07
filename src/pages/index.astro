@@ -38,7 +38,7 @@ const stats = [
   { value: '20+', label: 'years leading programs and operations' },
   { value: '100+', label: 'digital properties brought under tag and consent governance at TD Ameritrade' },
   { value: '1st', label: 'employee at Sentinel Insights, later executive vice president' },
-  { value: '2007', label: 'the year my shopping and deals site, ShopHappens, launched' },
+  { value: '2007', label: 'the year my consumer education site, ShopHappens, launched' },
 ];
 ---
 
@@ -90,20 +90,7 @@ const stats = [
     <div class="entries">
       {featured.map((entry) => (
         <WorkEntry
-          id={entry.id}
-          title={entry.data.title}
-          kind={entry.data.kind}
-          summary={entry.data.summary}
-          years={entry.data.years}
-          status={entry.data.status}
-          caseStudy={entry.data.caseStudy}
-          link={entry.data.link}
-          image={entry.data.image}
-          imageAlt={entry.data.imageAlt}
-          imageWidth={entry.data.imageWidth}
-          imageHeight={entry.data.imageHeight}
-          imageType={entry.data.imageType}
-          stat={entry.data.stat}
+          entry={entry}
         />
       ))}
     </div>

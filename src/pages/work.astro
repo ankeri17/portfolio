@@ -6,20 +6,15 @@ import WorkEntry from '../components/WorkEntry.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 
 // The portfolio page. Entries live as markdown files in src/content/work/
-// and are grouped into two areas. Within each area, completed work sorts
-// above in-progress work, then by `order`. Images alternate sides (right,
-// left, right) within each group. Each entry carries its id as an anchor
+// and are grouped into two areas, each sorted by `order` (an in-progress
+// entry is labeled, not demoted). Media alternates sides (right, left,
+// right) within each group. Each entry carries its id as an anchor
 // so older /work/#id links still land on it.
 
 const entries = await getCollection('work');
 
 function sortEntries(list: typeof entries) {
-  return list.sort((a, b) => {
-    if (a.data.status !== b.data.status) {
-      return a.data.status === 'complete' ? -1 : 1;
-    }
-    return a.data.order - b.data.order;
-  });
+  return list.sort((a, b) => a.data.order - b.data.order);
 }
 
 const sections = [
@@ -32,9 +27,9 @@ const sections = [
   },
   {
     id: 'websites',
-    title: 'Websites and marketing',
+    title: 'Digital experiences and marketing',
     intro:
-      'Website design and development, small business marketing, and independent digital ventures.',
+      'Website design and development, platform modernization, small business marketing, and independent digital ventures.',
     entries: sortEntries(entries.filter((e) => e.data.category === 'websites')),
   },
 ];
@@ -61,12 +56,11 @@ const sections = [
     </div>
     <figure class="intro-photo">
       <img
-        src="/images/art/hero-work.webp"
-        srcset="/images/art/hero-work-800.webp 800w, /images/art/hero-work.webp 1184w"
+        src="/images/work/td-ameritrade-planning.webp"
         sizes="(min-width: 1024px) 580px, 100vw"
-        alt="Erin Ankeny leading a planning session in front of a wall of sticky notes"
-        width="1184"
-        height="666"
+        alt="Erin Ankeny speaking with a microphone in front of a wall of sticky notes during a planning session at TD Ameritrade, as colleagues at nearby tables listen"
+        width="833"
+        height="651"
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -81,20 +75,7 @@ const sections = [
       <div class="entries">
         {section.entries.map((entry, index) => (
           <WorkEntry
-            id={entry.id}
-            title={entry.data.title}
-            kind={entry.data.kind}
-            summary={entry.data.summary}
-            years={entry.data.years}
-            status={entry.data.status}
-            caseStudy={entry.data.caseStudy}
-            link={entry.data.link}
-            image={entry.data.image}
-            imageAlt={entry.data.imageAlt}
-            imageWidth={entry.data.imageWidth}
-            imageHeight={entry.data.imageHeight}
-            imageType={entry.data.imageType}
-            stat={entry.data.stat}
+            entry={entry}
             flip={index % 2 === 1}
           />
         ))}

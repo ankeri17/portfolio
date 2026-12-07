@@ -8,11 +8,13 @@ years: '2018 to 2021'
 status: 'complete'
 summary: 'Coordinated enterprise MarTech delivery across engineering teams, supporting tag management, data architecture, and marketing technology initiatives through a major corporate merger.'
 highlight: 'Coordinated two engineering delivery teams through the TD Ameritrade and Charles Schwab merger, with Tealium and OneTrust rollouts spanning more than 100 digital properties.'
-image: '/images/art/schwab-martech.webp'
-imageAlt: 'Abstract art: many strands sweeping in from the left and converging into one flow, representing the merger work.'
-imageWidth: 1448
-imageHeight: 1086
-order: 1
+image: '/images/work/presenting.webp'
+imageAlt: 'Erin Ankeny speaking at a podium beside a large projection screen during an internal presentation at TD Ameritrade.'
+imageWidth: 1080
+imageHeight: 720
+imageType: 'photo'
+imageCaption: 'Presenting to colleagues during my time at TD Ameritrade.'
+order: 2
 featured: true
 featuredOrder: 2
 stat:

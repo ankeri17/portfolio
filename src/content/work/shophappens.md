@@ -1,30 +1,30 @@
 ---
-title: 'ShopHappens: a shopping and deals site since 2007'
+title: 'ShopHappens: a consumer education site since 2007'
 category: 'websites'
-kind: 'Independent digital venture'
+kind: 'Independent publishing and digital product development'
 organization: 'ShopHappens.com'
 role: 'Founder and operator'
 years: 'Since 2007'
 status: 'complete'
 link: 'https://shophappens.com'
-summary: 'A shopping and deals site I''ve owned and run since 2007, helping readers find name-brand products at a discount.'
+summary: 'An independent consumer education platform I''ve built and run since 2007, helping shoppers make more informed purchasing decisions. It combines editorial strategy, consumer advocacy, brand development, and website design, and was recently moved off WordPress with a refreshed identity and a more flexible technical foundation.'
 highlight: 'Nearly two decades of owning and running an independent online business.'
-order: 3
+focus: 'Digital product development, website modernization, editorial strategy, brand identity, content architecture, AI-assisted development.'
+image: '/images/work/shophappens-website.webp'
+imageAlt: 'ShopHappens featured article about retailer tracking.'
+imageWidth: 806
+imageHeight: 818
+imageType: 'screenshot'
+order: 2
 featured: false
 stat:
   value: '2007'
   label: 'year ShopHappens launched; still running'
-# Screenshot: when public/images/work/shophappens-desktop.webp exists, add
-#   image: '/images/work/shophappens-desktop.webp'
-#   imageType: 'screenshot'
-#   imageWidth: 1600
-#   imageHeight: 1000
-#   imageAlt: 'The ShopHappens home page.'
 ---
 
 ## Overview
 
-ShopHappens is a shopping and deals site I founded in 2007 and still operate. It helps readers find name-brand products at a discount and make sense of online shopping.
+ShopHappens is an independent consumer education and information-sharing site I founded in 2007 and still operate. It helps shoppers understand how retail works and make more informed purchasing decisions.
 
 ## Challenge
 
@@ -36,7 +36,7 @@ Everything. I built the site, write and manage the content, manage the partner p
 
 ## Approach
 
-I treat it the way I treat any operation: keep the structure simple enough to maintain alone, pay attention to what readers actually need, and rebuild when the old approach stops working rather than patching indefinitely. The site has been through multiple rebrands and pivots for exactly that reason. In 2026 I moved it off WordPress to a custom static site built with Claude Code.
+I treat it the way I treat any operation: keep the structure simple enough to maintain alone, pay attention to what readers actually need, and rebuild when the old approach stops working rather than patching indefinitely. The site has been through multiple rebrands and pivots for exactly that reason. In 2026 I moved it off WordPress to a custom static site built with Claude Code, with a refreshed visual identity and a clearer content architecture.
 
 ## Outcome
 

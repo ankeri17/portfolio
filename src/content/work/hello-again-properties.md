@@ -1,22 +1,21 @@
 ---
 title: 'Hello Again Properties: two Wisconsin rentals'
 category: 'websites'
-kind: 'Small business website'
+kind: 'Website design and digital presence'
 organization: 'Hello Again Properties'
 role: 'Website design, development, and maintenance'
 status: 'complete'
 link: 'https://helloagainproperties.com'
-summary: 'A website for two short-term rental properties in Wisconsin, with consistent branding, real photography, and a clear path to booking.'
+summary: 'A website for two short-term rental properties in Wisconsin, including a historic schoolhouse converted into a home. Architectural photography, distinctive typography, and straightforward navigation create an inviting experience with a clear path to booking.'
 highlight: 'Designed, built, and maintained, with each property given its own page.'
-order: 2
-featured: true
-featuredOrder: 3
-# Screenshot: when public/images/work/hello-again-desktop.webp exists, add
-#   image: '/images/work/hello-again-desktop.webp'
-#   imageType: 'screenshot'
-#   imageWidth: 1600
-#   imageHeight: 1000
-#   imageAlt: 'The Hello Again Properties home page.'
+focus: 'Website design, property presentation, visual direction, content organization, UX.'
+image: '/images/work/hello-again-properties-website.webp'
+imageAlt: 'Hello Again Properties website featuring the Forest View School property.'
+imageWidth: 830
+imageHeight: 597
+imageType: 'screenshot'
+order: 3
+featured: false
 ---
 
 ## Overview
