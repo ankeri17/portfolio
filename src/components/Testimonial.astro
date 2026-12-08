@@ -1,0 +1,20 @@
+---
+// One testimonial: the words in Newsreader italic behind a 2px red rule,
+// "Role, Org" below in Instrument Sans. Quote marks are added here, not in
+// the data or in CSS. Uses the shared .quote style in global.css.
+import type { Testimonial } from '../data/testimonials';
+
+interface Props {
+  testimonial: Testimonial;
+  class?: string;
+}
+
+const { testimonial, class: className } = Astro.props;
+---
+
+<figure class:list={['quote', className]}>
+  <blockquote>
+    <p>&ldquo;{testimonial.quote}&rdquo;</p>
+  </blockquote>
+  <figcaption>{testimonial.role}, {testimonial.org}</figcaption>
+</figure>

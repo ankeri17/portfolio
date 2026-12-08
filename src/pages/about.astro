@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ClosingBand from '../components/ClosingBand.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { testimonialsFor } from '../data/testimonials';
 
 // About: a short professional introduction, how she approaches the work,
-// a scannable career timeline, education, and a note on technology and AI.
+// a scannable career timeline, education, a note on technology and AI, and
+// what colleagues say (quotes from src/data/testimonials.json).
 // Facts come from Erin's verified background brief (October 2026). Nothing
 // unverified appears (BRAND.md section 12).
 
@@ -164,6 +167,7 @@ const community = [
   },
 ];
 
+const quotes = testimonialsFor('about');
 ---
 
 <Base
@@ -190,6 +194,7 @@ const community = [
         <li><a href="#education-heading">Education</a></li>
         <li><a href="#community-heading">Community</a></li>
         <li><a href="#ai-heading">Technology and AI</a></li>
+        {quotes.length > 0 && <li><a href="#colleagues-heading">What colleagues say</a></li>}
       </ul>
     </nav>
   </header>
@@ -391,6 +396,15 @@ const community = [
     </div>
   </section>
 
+  {quotes.length > 0 && (
+    <section class="band wrap" aria-labelledby="colleagues-heading">
+      <SectionHead id="colleagues-heading" title="What colleagues say" />
+      <div class="colleagues">
+        {quotes.map((t) => <Testimonial testimonial={t} />)}
+      </div>
+    </section>
+  )}
+
   <ClosingBand />
 </Base>
 
@@ -591,8 +605,16 @@ const community = [
     color: var(--gray-dark);
   }
 
+  /* What colleagues say: stacked on phones, two across from tablet up. */
+  .colleagues {
+    margin-top: var(--space-32);
+    display: grid;
+    gap: var(--space-48) var(--gutter);
+  }
+
   @media (min-width: 768px) {
     .approach,
+    .colleagues,
     .community {
       grid-template-columns: 1fr 1fr;
     }

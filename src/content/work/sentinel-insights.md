@@ -3,7 +3,7 @@ title: 'Sentinel Insights: first employee to EVP'
 category: 'programs'
 kind: 'Executive leadership and startup operations'
 organization: 'Sentinel Insights'
-role: 'Founding team member and executive vice president'
+role: 'Founding team member and executive vice president of operations'
 years: '2021 to 2026'
 status: 'complete'
 summary: 'Joined as the first employee and served as an executive vice president, helping build the operational foundation of a B2B SaaS company across product operations, customer success, marketing, and internal operations.'
@@ -34,11 +34,13 @@ Building an early-stage SaaS company requires continuous decisions about how to 
 
 ## My role
 
-As an executive vice president, I served as a strategic advisor to company leadership, including three CEOs over my five years, and helped establish the functions and operating practices needed to support the business. My responsibilities included customer-facing operations, product coordination, marketing, sales enablement, and internal organizational processes.
+As executive vice president of operations, I served as a strategic advisor to company leadership, including three CEOs over my five years, and helped establish the functions and operating practices needed to support the business. My responsibilities included customer-facing operations, product coordination, marketing, sales enablement, and internal organizational processes.
 
 ## Approach
 
 I focused on connecting business priorities with day-to-day execution. That included translating customer feedback into actionable product discussions, developing sales and marketing resources, coordinating work across engineering, product, sales, and customer-facing teams, and creating repeatable processes as the organization evolved.
+
+As part of the founding team, I helped launch the company's first website and its initial sales and marketing materials. I built the product operations framework, including sprint planning, roadmap management, and customer feedback collection. I owned product documentation, including selecting and deploying a new documentation tool. I also built the customer success function: onboarding programs, training materials, support workflows, and customer tracking.
 
 Some of that work was hands-on and specific. I built pitch decks and market-sizing models, wrote sales enablement materials, and developed an AI-powered thought leadership engine that turned the team's expertise into a steady stream of published content.
 

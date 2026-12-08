@@ -4,11 +4,15 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import WorkEntry from '../components/WorkEntry.astro';
 import ClosingBand from '../components/ClosingBand.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { testimonialsFor } from '../data/testimonials';
 
 // Home, top to bottom: a dark hero band with the headshot and the stat row
-// (01), selected work (02), how I work (03), and a dark closing band. That
+// (01), a colleague pull quote, selected work (02), how I work (03), and a dark closing band. That
 // is the page's two dark bands. Featured entries come from the `featured`
 // flag in src/content/work/, sorted by `featuredOrder`.
+const [homeQuote] = testimonialsFor('home');
+
 const featured = (
   await getCollection('work', (entry) => entry.data.featured && entry.data.status === 'complete')
 ).sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99));
@@ -84,6 +88,12 @@ const stats = [
       </ul>
     </section>
   </div>
+
+  {homeQuote && (
+    <div class="band wrap grid">
+      <Testimonial testimonial={homeQuote} class="col-text" />
+    </div>
+  )}
 
   <section class="band wrap" aria-labelledby="selected-work">
     <SectionHead id="selected-work" number="02" title="Selected work" />

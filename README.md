@@ -17,6 +17,7 @@ npm run preview  # serve the built site locally
 
 - `src/styles/tokens.css` - design tokens, every value traced to docs/VISUAL_SPEC.md, with WCAG contrast notes
 - `src/styles/global.css` - fonts, reset, base typography, buttons, focus states
+- `src/data/testimonials.json` - colleague and CEO quotes, each with the one page it appears on (`placement`); rendered by `src/components/Testimonial.astro`
 - `src/layouts/Base.astro` - page shell: head with SEO and social metadata, header, footer
 - `src/components/` - header, footer, work entry row, section heading, connector rule, and closing band
 - `src/pages/` - one file per page, plus `work/[id].astro` for case study pages and `sitemap.xml.ts`

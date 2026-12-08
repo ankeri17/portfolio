@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArtImage from '../../components/ArtImage.astro';
+import Testimonial from '../../components/Testimonial.astro';
+import { testimonialsFor } from '../../data/testimonials';
 
 // Case study page, one per work entry with `caseStudy: true`. The entry's
 // markdown body carries the five sections (Overview, Challenge, My role,
@@ -19,6 +21,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+
+// Pull quotes from src/data/testimonials.json with placement
+// 'work/<entry id>', set after the case study body.
+const quotes = testimonialsFor(`work/${entry.id}`);
 
 const areaLabel = d.category === 'programs' ? 'Programs and operations' : 'Digital experiences and marketing';
 
@@ -109,6 +115,7 @@ const facts = [
         <div class="body">
           <Content />
         </div>
+        {quotes.map((t) => <Testimonial testimonial={t} class="pull-quote" />)}
       </div>
     </div>
 
@@ -274,6 +281,7 @@ const facts = [
     margin-top: var(--space-16);
   }
 
+  :global(.pull-quote),
   .body :global(.quote) {
     margin-top: var(--space-48);
   }

@@ -20,3 +20,17 @@ Verbatim excerpts from LinkedIn recommendations, anonymized at Erin's request: n
 | "Erin earned the trust of her coworkers..." | Gloto case study, end | Colleague at Gloto, 2016 |
 | "Erin is a top-notch communicator and organizer" | Gloto card (Work) | VP of Engineering, Gloto |
 | "Erin clearly defined employee responsibilities..." | Gloto case study, lead panel | VP of Engineering, Gloto |
+
+## Testimonials (December 2026)
+
+From a CEO recommendation letter and a Humana farewell card. Stored in `src/data/testimonials.json` (`quote`, `role`, `org`, `placement`) and rendered by `src/components/Testimonial.astro`. Verbatim, role and organization only, never names, and each quote on one page only (the build fails on a duplicate). The full letter and card are not posted.
+
+| Quote | Where | Caption |
+|---|---|---|
+| "What sets Erin apart is her ability to create structure..." | Home, below the hero | CEO, Sentinel Insights |
+| "She was not focused on titles..." | About, What colleagues say | CEO, Sentinel Insights |
+| "You've left the team and org in a better place..." | About, What colleagues say | Colleague, Humana |
+| "Your partnership helped shape our new strategy..." | About, What colleagues say | Colleague, Humana |
+| "I could tell from the moment you arrived..." | About, What colleagues say | Colleague, Humana |
+| "Her deep understanding of our platform..." | Sentinel Insights case study, end | CEO, Sentinel Insights |
+| "I appreciate your ability to combine candor and tact." | Contact, under the intro | Colleague, Humana |

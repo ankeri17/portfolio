@@ -20,6 +20,17 @@
   src: url('/fonts/newsreader-latin.woff2') format('woff2');
 }
 
+/* Newsreader italic, for colleague quotes only. Same variable range and
+   Latin subset as the roman file; browsers fetch it only on pages that
+   set a quote. */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/newsreader-italic-latin.woff2') format('woff2');
+}
+
 /* Reset */
 
 *,
@@ -281,9 +292,11 @@ main dd a:not([class]):hover {
   background: var(--paper);
 }
 
-/* Colleague quote: verbatim excerpts from LinkedIn recommendations. A 2px
-   red rule on the left, Newsreader for the words, name and context below.
-   Works in .astro pages and as raw HTML in case study markdown. */
+/* Colleague quote: verbatim excerpts from LinkedIn recommendations, a CEO
+   letter, and a farewell card. A 2px red rule on the left, Newsreader
+   italic for the words, role and organization below in Instrument Sans.
+   Works in .astro pages (see components/Testimonial.astro) and as raw HTML
+   in case study markdown. */
 
 .quote {
   margin: 0;
@@ -300,6 +313,7 @@ main dd a:not([class]):hover {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
+  font-style: italic;
   font-size: var(--size-entry);
   line-height: 1.35;
   color: var(--black);
