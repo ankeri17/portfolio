@@ -359,7 +359,7 @@ const quotes = testimonialsFor('about');
         <source
           type="image/webp"
           srcset="/images/work/measurecamp-dc-presenting-800.webp 800w, /images/work/measurecamp-dc-presenting.webp 1600w"
-          sizes="(min-width: 1024px) 780px, 100vw"
+          sizes="(min-width: 640px) 560px, 100vw"
         />
         <img
           src="/images/work/measurecamp-dc-presenting.jpg"
@@ -609,6 +609,7 @@ const quotes = testimonialsFor('about');
   /* MeasureCamp DC photo: same treatment as the case study photos. */
   .community-photo {
     margin-top: var(--space-32);
+    max-width: 560px;
   }
 
   .community-photo img {
@@ -726,7 +727,6 @@ const quotes = testimonialsFor('about');
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .community-photo,
     .wit-cards {
       max-width: calc(8 / 12 * 100%);
     }
