@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import Testimonial from '../components/Testimonial.astro';
+import ArtImage from '../components/ArtImage.astro';
 import { testimonialsFor } from '../data/testimonials';
 
 // About: a short professional introduction, how she approaches the work,
@@ -110,9 +111,9 @@ const timeline = [
   },
 ];
 
-// Community and mentorship, from Erin's October 2026 section brief. Three
-// understated groups. No dates, and no leadership language for the women in
-// technology groups; the Oracle group is the same one named in the timeline.
+// Community and mentorship, from Erin's October 2026 section brief. Two
+// understated groups of short entries, no dates. Women in technology follows
+// as photo cards (below).
 const community = [
   {
     heading: 'Community building',
@@ -150,22 +151,52 @@ const community = [
       },
     ],
   },
-  {
-    heading: 'Women in technology',
-    entries: [
-      {
-        org: 'Oracle Women\'s Leadership',
-        role: 'Group member',
-        body: 'Participating in a professional community focused on connection, development, and supporting women in technology.',
-      },
-      {
-        org: 'TD Ameritrade',
-        role: 'Women in technology group member',
-        body: 'Engaging with colleagues through a community dedicated to supporting women and fostering professional growth in technology.',
-      },
-    ],
-  },
 ];
+
+// Women in technology, from Erin's December 2026 update: she led both
+// groups. Two photo cards, Oracle first (she worked there first). No dates;
+// the timeline already has them. The Oracle card matches the timeline note
+// ("Led the Maryland Oracle Women's Leadership group").
+const womenInTech = {
+  heading: 'Women in technology',
+  intro: 'Alongside my day jobs, I\'ve led employee groups for women in tech.',
+  cards: [
+    {
+      org: 'Oracle Women\'s Leadership, Maryland',
+      role: 'Leader',
+      body: 'Led the Oracle Women\'s Leadership group for the Oracle Hospitality team in Maryland. Organized events, networking, and resource sharing, including the team\'s 2018 International Women\'s Day #PressforProgress campaign.',
+      image: {
+        src: '/images/community/owl-iwd-2018.webp',
+        width: 607,
+        height: 759,
+        alt: 'Erin holding an Oracle Women\'s Leadership sign reading "I will not be silent!" for International Women\'s Day 2018',
+      },
+      thumb: {
+        src: '/images/community/owl-iwd-2018-sign.webp',
+        width: 480,
+        height: 354,
+        alt: 'International Women\'s Day 2018 sign reading "Acknowledge success and share with others"',
+      },
+    },
+    {
+      org: 'Women in Technology, TD Ameritrade',
+      role: 'Leader',
+      body: 'Led TD Ameritrade\'s Women in Technology group in Columbia, about 40 members, within a company-wide network of more than 200. Organized events, networking, and resource sharing, including the site\'s International Women\'s Day events in 2019 and 2020.',
+      image: {
+        src: '/images/community/tda-wit-iwd-2020.webp',
+        width: 676,
+        height: 845,
+        alt: 'Erin smiling through a decorated 2020 photo frame at the International Women\'s Day 2020 event she organized at TD Ameritrade',
+      },
+      thumb: {
+        src: '/images/community/tda-wit-iwd-2019.webp',
+        width: 480,
+        height: 474,
+        alt: 'International Women\'s Day 2019 #BalanceforBetter poster with purple balloons at TD Ameritrade',
+      },
+    },
+  ],
+};
 
 const quotes = testimonialsFor('about');
 ---
@@ -360,6 +391,33 @@ const quotes = testimonialsFor('about');
         </ul>
       </div>
     ))}
+    <div class="community-group">
+      <h3 class="eyebrow eyebrow-red">{womenInTech.heading}</h3>
+      <p class="wit-intro">{womenInTech.intro}</p>
+      <ul class="wit-cards">
+        {womenInTech.cards.map((card) => (
+          <li class="wit-card">
+            <ArtImage
+              src={card.image.src}
+              alt={card.image.alt}
+              width={card.image.width}
+              height={card.image.height}
+              sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+            />
+            <p class="community-org">{card.org}</p>
+            <p class="community-role">{card.role}</p>
+            <p class="community-note">{card.body}</p>
+            <ArtImage
+              class="wit-thumb"
+              src={card.thumb.src}
+              alt={card.thumb.alt}
+              width={card.thumb.width}
+              height={card.thumb.height}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
   <section class="band wrap" aria-labelledby="ai-heading">
@@ -605,6 +663,31 @@ const quotes = testimonialsFor('about');
     color: var(--gray-dark);
   }
 
+  /* Women in technology: two photo cards, stacked on phones and side by
+     side from tablet up. Main photos share a 4:5 crop so the cards line
+     up; the secondary photo sits small under the copy. */
+  .wit-intro {
+    margin-top: var(--space-12);
+    max-width: var(--measure);
+  }
+
+  .wit-cards {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-24);
+    display: grid;
+    gap: var(--space-48) var(--gutter);
+  }
+
+  .wit-card .community-org {
+    margin-top: var(--space-16);
+  }
+
+  .wit-card :global(.wit-thumb) {
+    margin-top: var(--space-16);
+    width: 50%;
+  }
+
   /* What colleagues say: stacked on phones, two across from tablet up. */
   .colleagues {
     margin-top: var(--space-32);
@@ -615,7 +698,8 @@ const quotes = testimonialsFor('about');
   @media (min-width: 768px) {
     .approach,
     .colleagues,
-    .community {
+    .community,
+    .wit-cards {
       grid-template-columns: 1fr 1fr;
     }
   }
@@ -642,7 +726,8 @@ const quotes = testimonialsFor('about');
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .community-photo {
+    .community-photo,
+    .wit-cards {
       max-width: calc(8 / 12 * 100%);
     }
 

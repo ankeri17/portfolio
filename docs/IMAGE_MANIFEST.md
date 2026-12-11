@@ -21,6 +21,15 @@ Work entries set `image`, `imageAlt`, `imageWidth`, `imageHeight`, and `imageTyp
 | `inside-out-logo.webp` (235 x 137) | Inside Out case study header, native size | The client's own logo (not designed by Erin). |
 | `measurecamp-dc-presenting.*` | About, Community and mentorship | Unchanged. |
 
+## Community (`public/images/community/`)
+
+| File | Appears on | Notes |
+|---|---|---|
+| `owl-iwd-2018.webp` (607 x 759) | About, Women in technology, Oracle card main photo | 4:5 crop. International Women's Day 2018. |
+| `owl-iwd-2018-sign.webp` (480 x 354) | Oracle card, small secondary photo | Natural proportions. |
+| `tda-wit-iwd-2020.webp` (676 x 845) | TD Ameritrade card main photo | 4:5 crop. International Women's Day 2020 event Erin organized. |
+| `tda-wit-iwd-2019.webp` (480 x 474) | TD Ameritrade card, small secondary photo | Natural proportions. |
+
 ## Other
 
 | File | Appears on | Notes |
