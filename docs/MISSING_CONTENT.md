@@ -18,8 +18,8 @@ Verbatim excerpts from LinkedIn recommendations, anonymized at Erin's request: n
 | "She has a rare talent for communication..." | About, after How I approach the work | Product owner at Humana, 2025 |
 | "She communicates clearly..." | MEDAL case study, end | Teammate, 2019 |
 | "Erin earned the trust of her coworkers..." | Gloto case study, end | Colleague at Gloto, 2016 |
-| "Erin is a top-notch communicator and organizer" | Not shown since the Gloto card got its photo (kept in `gloto.md`) | VP of Engineering, Gloto |
-| "Erin clearly defined employee responsibilities..." | Gloto case study, panel after the lead photo | VP of Engineering, Gloto |
+| "Erin is a top-notch communicator and organizer" | Gloto card (Case Studies) | VP of Engineering, Gloto |
+| "Erin clearly defined employee responsibilities..." | Gloto case study, lead panel | VP of Engineering, Gloto |
 
 ## Testimonials (December 2026)
 
