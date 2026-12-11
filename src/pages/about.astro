@@ -397,23 +397,25 @@ const quotes = testimonialsFor('about');
       <ul class="wit-cards">
         {womenInTech.cards.map((card) => (
           <li class="wit-card">
-            <ArtImage
-              src={card.image.src}
-              alt={card.image.alt}
-              width={card.image.width}
-              height={card.image.height}
-              sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-            />
+            <div class="wit-photos">
+              <ArtImage
+                src={card.image.src}
+                alt={card.image.alt}
+                width={card.image.width}
+                height={card.image.height}
+                sizes="(min-width: 768px) 240px, 60vw"
+              />
+              <ArtImage
+                src={card.thumb.src}
+                alt={card.thumb.alt}
+                width={card.thumb.width}
+                height={card.thumb.height}
+                sizes="(min-width: 768px) 160px, 40vw"
+              />
+            </div>
             <p class="community-org">{card.org}</p>
             <p class="community-role">{card.role}</p>
             <p class="community-note">{card.body}</p>
-            <ArtImage
-              class="wit-thumb"
-              src={card.thumb.src}
-              alt={card.thumb.alt}
-              width={card.thumb.width}
-              height={card.thumb.height}
-            />
           </li>
         ))}
       </ul>
@@ -665,8 +667,8 @@ const quotes = testimonialsFor('about');
   }
 
   /* Women in technology: two photo cards, stacked on phones and side by
-     side from tablet up. Main photos share a 4:5 crop so the cards line
-     up; the secondary photo sits small under the copy. */
+     side from tablet up. Each card's main photo and secondary photo sit
+     in a row above the copy, kept small so the photos don't dominate. */
   .wit-intro {
     margin-top: var(--space-12);
     max-width: var(--measure);
@@ -684,9 +686,11 @@ const quotes = testimonialsFor('about');
     margin-top: var(--space-16);
   }
 
-  .wit-card :global(.wit-thumb) {
-    margin-top: var(--space-16);
-    width: 50%;
+  .wit-photos {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-12);
+    align-items: end;
   }
 
   /* What colleagues say: stacked on phones, two across from tablet up. */
