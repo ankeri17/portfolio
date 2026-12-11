@@ -40,6 +40,13 @@ Outside the lab, I served as a Slack rollout strategist, administrator, and amba
 
 I kept the two teams' queues visible and prioritized so that stakeholders could see what was in flight and what was waiting, and so the engineers could finish work without constant interruption. I coordinated deployments across the MarTech platforms the lab supported, including the Tealium tag management system, Adobe technologies, and ObservePoint, and I project managed the Tealium and OneTrust consent management rollouts across more than 100 digital properties. Data governance, analytics, and the data layer architecture ran through the same coordination.
 
+<figure class="quote">
+<blockquote>
+<p>&ldquo;You made my job so much easier and definitely allowed us to deploy much faster by being able to go through tag management.&rdquo;</p>
+</blockquote>
+<figcaption>Colleague, TD Ameritrade</figcaption>
+</figure>
+
 ## Outcome
 
 Delivery kept moving through the merger integration, stakeholders had a clear view of the lab's work, and the company's marketing technology practices were consistent across its properties. I received several internal awards for cross-team delivery during that time.

@@ -6,6 +6,18 @@
     "placement": "home"
   },
   {
+    "quote": "Erin stepped into a complex new team and took ownership of bringing clarity and organization to its work.",
+    "role": "Colleague",
+    "org": "Red Hat",
+    "placement": "about"
+  },
+  {
+    "quote": "If I were to think of a word that reminds me of you, it really would be Empowering. You constantly lift everyone including yourself up and that is so inspiring.",
+    "role": "Colleague",
+    "org": "TD Ameritrade",
+    "placement": "about"
+  },
+  {
     "quote": "She was not focused on titles or narrowly defined responsibilities. Instead, she focused on what the company needed and how she could contribute.",
     "role": "CEO",
     "org": "Sentinel Insights",
@@ -21,13 +33,7 @@
     "quote": "Your partnership helped shape our new strategy and left me way more confident.",
     "role": "Colleague",
     "org": "Humana",
-    "placement": "about"
-  },
-  {
-    "quote": "I could tell from the moment you arrived that you would be a positive change agent for our organization.",
-    "role": "Colleague",
-    "org": "Humana",
-    "placement": "about"
+    "placement": "work/humana"
   },
   {
     "quote": "Her deep understanding of our platform allowed her to translate customer needs into valuable product insights, helping guide product improvements and strengthen the connection between our users and our development team.",

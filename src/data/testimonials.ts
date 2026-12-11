@@ -1,5 +1,6 @@
-// Testimonials from a CEO recommendation letter (Sentinel Insights) and a
-// farewell card from Humana colleagues. Quotes are verbatim, trims are
+// Testimonials from a CEO recommendation letter (Sentinel Insights), a
+// farewell card from Humana colleagues, and farewell emails from TD
+// Ameritrade and Red Hat colleagues. Quotes are verbatim, trims are
 // marked with an ellipsis, and attributions are role and organization only:
 // never add a name. Each quote appears on exactly one page, set by
 // `placement`: 'home', 'about', 'contact', or 'work/<entry id>' for a case
