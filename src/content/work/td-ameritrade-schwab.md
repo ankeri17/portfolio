@@ -44,7 +44,7 @@ I kept the two teams' queues visible and prioritized so that stakeholders could 
 <blockquote>
 <p>&ldquo;You made my job so much easier and definitely allowed us to deploy much faster by being able to go through tag management.&rdquo;</p>
 </blockquote>
-<figcaption>Colleague, TD Ameritrade</figcaption>
+<figcaption>Teammate, TD Ameritrade</figcaption>
 </figure>
 
 ## Outcome
@@ -55,5 +55,5 @@ Delivery kept moving through the merger integration, stakeholders had a clear vi
 <blockquote>
 <p>&ldquo;She communicates clearly, especially when things change or are unclear, and quickly answers questions.&rdquo;</p>
 </blockquote>
-<figcaption>Teammate, 2019</figcaption>
+<figcaption>Teammate, TD Ameritrade</figcaption>
 </figure>

@@ -48,5 +48,5 @@ My time at Gloto shaped my approach to operational leadership: establish clarity
 <blockquote>
 <p>&ldquo;Erin earned the trust of her coworkers, and developed robust relationships with customers. These relationships cemented customers&rsquo; positive impressions of Gloto and translated directly to future work.&rdquo;</p>
 </blockquote>
-<figcaption>Colleague at Gloto, 2016</figcaption>
+<figcaption>Teammate, Gloto</figcaption>
 </figure>
