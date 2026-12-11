@@ -2,9 +2,9 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // Work entries. Each markdown file in src/content/work/ becomes a card on
-// the Work page and, when `caseStudy` is true, a detail page at /work/<id>/.
+// the Case Studies page and, when `caseStudy` is true, a detail page at /case-studies/<id>/.
 //
-// `category` splits the Work page into its two sections and matches the two
+// `category` splits the Case Studies page into its two sections and matches the two
 // areas on the Home page. `status` sorts complete work above in-progress
 // work and labels it. `order` sorts within a category, lowest first.
 // `featured` puts an entry in Selected work on the Home page, sorted by

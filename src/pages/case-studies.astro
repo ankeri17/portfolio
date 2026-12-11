@@ -9,7 +9,8 @@ import ClosingBand from '../components/ClosingBand.astro';
 // and are grouped into two areas, each sorted by `order` (an in-progress
 // entry is labeled, not demoted). Media alternates sides (right, left,
 // right) within each group. Each entry carries its id as an anchor
-// so older /work/#id links still land on it.
+// so older /case-studies/#id links still land on it
+// (netlify.toml redirects the old /work/ paths here, anchors included).
 
 const entries = await getCollection('work');
 
@@ -36,12 +37,12 @@ const sections = [
 ---
 
 <Base
-  title="Selected Work | Erin Ankeny"
+  title="Case Studies | Erin Ankeny"
   description="Explore projects spanning enterprise MarTech delivery, startup operations, organizational transformation, website development, and small business marketing."
 >
   <header class="wrap grid page-intro">
     <div class="intro-text">
-      <h1>Selected work</h1>
+      <h1>Case studies</h1>
       <p class="lede">
         My career has included leading enterprise technology initiatives,
         helping startups build and grow, improving how teams operate, and

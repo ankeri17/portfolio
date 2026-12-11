@@ -8,10 +8,10 @@ Work entries set `image`, `imageAlt`, `imageWidth`, `imageHeight`, and `imageTyp
 
 | File | Appears on | Notes |
 |---|---|---|
-| `tealium-digital-velocity-panel-clean.*` (1774 x 887) | Sentinel Insights card (Home, Work) and case study | Event photo, Erin moderating. |
-| `presenting.webp` (1080 x 720) and `-800.webp` | MEDAL card (Home, Work) and case study | Erin at a podium at TD Ameritrade, around 2019. Formerly the About intro photo. The slide was already blurred, and its confidentiality footer was painted out (approved by Erin). Source in `assets/img/presenting-original.jpg`. |
-| `td-ameritrade-planning.webp` (833 x 651) | Work page intro | Erin speaking at a sticky-note planning wall at TD Ameritrade. Cropped from the real photo (`assets/img/td-ameritrade-planning-original.webp`) so she faces the colleagues listening. This replaced an AI recreation of the same scene. |
-| `humana-toolkit-card.webp` (1600 x 1200) and `-800` | Humana card (Home, Work) | Adapted toolkit composite. Do not crop away its labels. |
+| `tealium-digital-velocity-panel-clean.*` (1774 x 887) | Sentinel Insights card (Home, Case Studies) and case study | Event photo, Erin moderating. |
+| `presenting.webp` (1080 x 720) and `-800.webp` | MEDAL card (Home, Case Studies) and case study | Erin at a podium at TD Ameritrade, around 2019. Formerly the About intro photo. The slide was already blurred, and its confidentiality footer was painted out (approved by Erin). Source in `assets/img/presenting-original.jpg`. |
+| `td-ameritrade-planning.webp` (833 x 651) | Case Studies page intro | Erin speaking at a sticky-note planning wall at TD Ameritrade. Cropped from the real photo (`assets/img/td-ameritrade-planning-original.webp`) so she faces the colleagues listening. This replaced an AI recreation of the same scene. |
+| `humana-toolkit-card.webp` (1600 x 1200) and `-800` | Humana card (Home, Case Studies) | Adapted toolkit composite. Do not crop away its labels. |
 | `humana-toolkit-hero.webp` (1600 x 900) and `-800` | Humana case study, with the confidentiality caption | Same. Placeholder: card 3 hides step 3 ("Recalibration"); Erin will supply a fixed version. |
 | `49th-parallel-photography-website.webp` (1089 x 786) | 49th Parallel card | Screenshot. |
 | `shophappens-website.webp` (806 x 818) | ShopHappens card and case study | Screenshot; 60px of empty space under the header removed, nothing else. |
@@ -40,6 +40,6 @@ Work entries set `image`, `imageAlt`, `imageWidth`, `imageHeight`, and `imageTyp
 
 ## Removed (December 2026)
 
-The three remaining abstract AI art pieces (MEDAL, Sentinel Insights, Gloto) and the AI-generated Work page photo, from `public/images/art/` and `assets/img/`. They remain in git history.
+The three remaining abstract AI art pieces (MEDAL, Sentinel Insights, Gloto) and the AI-generated Work page photo (now the Case Studies page), from `public/images/art/` and `assets/img/`. They remain in git history.
 
 Never use Sentinel's product UI or client data, anything from Red Hat, or anything internal to TD Ameritrade, Schwab, or Humana beyond the adapted toolkit.

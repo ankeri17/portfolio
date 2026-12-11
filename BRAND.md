@@ -44,7 +44,7 @@ LinkedIn holds a chronological list of jobs in a format someone else controls. T
 
 The October headline, "Making complex work easier to move forward," is retired.
 
-The earlier line, "I help people who don't speak the same language build things together," is retired from the hero but the idea stays in the Home and Work copy as the throughline.
+The earlier line, "I help people who don't speak the same language build things together," is retired from the hero but the idea stays in the Home and Case Studies copy as the throughline.
 
 **Ways to work with her (two areas, one house):**
 
@@ -249,15 +249,15 @@ Four pages for v1. The fuller project plan lives alongside this file.
 |---|---|
 | Home | Type-only hero, the two areas, three featured case studies, how I work, closing call to action. |
 | About | Introduction, how she approaches the work, a scannable career timeline, and a short note on technology and AI. |
-| Work | Proof, in two sections matching the two areas. Cards link to case study pages at `/work/<id>/`. |
-| Work case studies | One page per completed entry: Overview, Challenge, My role, Approach, Outcome, plus a facts block and the highlight line. |
+| Case Studies | Proof, in two sections matching the two areas. Cards link to case study pages at `/case-studies/<id>/`. |
+| Case study pages | One page per completed entry: Overview, Challenge, My role, Approach, Outcome, plus a facts block and the highlight line. |
 | Contact | What she's open to, one simple form with an optional topic, and an email fallback. |
 
 **Case study structure.** Each case study's markdown body uses the five headings in order: Overview, Challenge, My role, Approach, Outcome. Emphasize ownership and actual contributions. Where a measurable outcome isn't available, describe verifiable deliverables and qualitative outcomes. Never fabricate; leave a visible placeholder. In-progress work sorts below completed work and is labeled, and it does not get a case study page until it ships.
 
-ShopHappens, her affiliate content site, belongs as an entry on the Work page rather than as a page of its own. It is proof that she builds and runs something end to end, and it shares the values thread that runs through her career: helping people navigate complicated systems. Frame it that way. Do not list it as a bare credential.
+ShopHappens, her affiliate content site, belongs as an entry on the Case Studies page rather than as a page of its own. It is proof that she builds and runs something end to end, and it shares the values thread that runs through her career: helping people navigate complicated systems. Frame it that way. Do not list it as a bare credential.
 
-**Work page curation.** Feature the work that carries real weight, not everything she has ever touched. Quantity dilutes proof. Current entries:
+**Case Studies page curation.** Feature the work that carries real weight, not everything she has ever touched. Quantity dilutes proof. Current entries:
 
 Programs and operations: TD Ameritrade and Charles Schwab, Gloto, Sentinel Insights. These three are also the featured work on Home, in that order. Humana and Project 3 Consulting appear on the About timeline only, until there is verified content for a case study.
 
@@ -267,7 +267,7 @@ Weaker material, which may be named in a short "also build and maintain" line bu
 
 A writing page may return later. Leave room for it in the navigation structure, but do not build or stub it now.
 
-**Real estate.** Erin has been a licensed realtor since 2016 and works as a relocation specialist through a nationwide referral network. This is not a fourth door and does not belong on the Home page or as a featured Work entry. It goes in two places: one line in the About narrative with a link, and a link in the footer. Her referral page and her real estate Facebook page are both platform-controlled, so they demonstrate no build craft and should never be presented as portfolio pieces.
+**Real estate.** Erin has been a licensed realtor since 2016 and works as a relocation specialist through a nationwide referral network. This is not a fourth door and does not belong on the Home page or as a featured case study entry. It goes in two places: one line in the About narrative with a link, and a link in the footer. Her referral page and her real estate Facebook page are both platform-controlled, so they demonstrate no build craft and should never be presented as portfolio pieces.
 
 It does earn a mention in the framing of her small-business work, though. The property thread runs deep and covers most of the life of a house. She sold residential real estate and still handles relocation referrals, ran branding, social media, and marketing for a family-owned home inspection business for roughly seven years (now closed), and built sites for a renovation company and a vacation rental business. That makes property and home services a real niche rather than a coincidence.
 

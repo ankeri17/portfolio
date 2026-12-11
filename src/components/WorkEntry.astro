@@ -1,7 +1,7 @@
 ---
 // A work entry as an offset row, not a boxed card. Text on the left
 // (columns 1 to 5), media on the right (columns 7 to 12). With `flip`, the
-// sides swap; the Work page alternates, Home keeps media right. With no
+// sides swap; the Case Studies page alternates, Home keeps media right. With no
 // media, the text takes columns 1 to 8. On phones the media follows the
 // text.
 //
@@ -59,7 +59,7 @@ const hasMedia = Boolean(image || testimonial);
     )}
     {caseStudy ? (
       <p class="more">
-        <a class="link-arrow" href={`/work/${id}/`}>
+        <a class="link-arrow" href={`/case-studies/${id}/`}>
           Read the case study<span class="visually-hidden">: {title}</span>
         </a>
       </p>
