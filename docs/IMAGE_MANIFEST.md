@@ -10,7 +10,10 @@ Work entries set `image`, `imageAlt`, `imageWidth`, `imageHeight`, and `imageTyp
 |---|---|---|
 | `tealium-digital-velocity-panel-clean.*` (1774 x 887) | Sentinel Insights card (Home, Case Studies) and case study | Event photo, Erin moderating. |
 | `presenting.webp` (1080 x 720) and `-800.webp` | MEDAL card (Home, Case Studies) and case study | Erin at a podium at TD Ameritrade, around 2019. Formerly the About intro photo. The slide was already blurred, and its confidentiality footer was painted out (approved by Erin). Source in `assets/img/presenting-original.jpg`. |
-| `td-ameritrade-planning.webp` (833 x 651) | Case Studies page intro | Erin speaking at a sticky-note planning wall at TD Ameritrade. Cropped from the real photo (`assets/img/td-ameritrade-planning-original.webp`) so she faces the colleagues listening. This replaced an AI recreation of the same scene. |
+| `work-tda-planning-session.webp` (824 x 535) | Case Studies page intro | Erin speaking at a sticky-note planning wall at a TD Ameritrade planning session. Uncropped. Source in `assets/img/work-tda-planning-session.jpg`. Replaced `td-ameritrade-planning.webp` (December 2026). |
+| `gloto-booth.webp` (512 x 341) | Gloto card (Case Studies) and case study lead, captioned | 3:2 crop of the portrait source, keeping Erin's face and the Gloto logo. Source in `assets/img/gloto-booth.jpg`. |
+| `minneanalytics-2025-sentinel.webp` (686 x 858) | Sentinel Insights case study, after Approach, captioned | 4:5 crop. The banner shows Northern branding; the caption explains the context. Source in `assets/img/minneanalytics-2025-sentinel.jpg`. |
+| `umd-alum-testudo.webp` (540 x 675) | About, Education, shown small (320px max), captioned | 4:5 crop from the top, keeping the full shirt text and Testudo's head. The site's one casual photo. Source in `assets/img/umd-alum-testudo.jpg`. |
 | `humana-toolkit-card.webp` (1600 x 1200) and `-800` | Humana card (Home, Case Studies) | Adapted toolkit composite. Do not crop away its labels. |
 | `humana-toolkit-hero.webp` (1600 x 900) and `-800` | Humana case study, with the confidentiality caption | Same. Placeholder: card 3 hides step 3 ("Recalibration"); Erin will supply a fixed version. |
 | `49th-parallel-photography-website.webp` (1089 x 786) | 49th Parallel card | Screenshot. |
@@ -39,6 +42,8 @@ Work entries set `image`, `imageAlt`, `imageWidth`, `imageHeight`, and `imageTyp
 | `favicon.svg` | Browser tab | Charcoal square, white "ea", gold connector rule. |
 
 ## Removed (December 2026)
+
+`td-ameritrade-planning.webp` and its original, replaced by `work-tda-planning-session.webp`.
 
 The three remaining abstract AI art pieces (MEDAL, Sentinel Insights, Gloto) and the AI-generated Work page photo (now the Case Studies page), from `public/images/art/` and `assets/img/`. They remain in git history.
 

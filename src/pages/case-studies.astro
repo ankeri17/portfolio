@@ -57,11 +57,10 @@ const sections = [
     </div>
     <figure class="intro-photo">
       <img
-        src="/images/work/td-ameritrade-planning.webp"
-        sizes="(min-width: 1024px) 580px, 100vw"
-        alt="Erin Ankeny speaking with a microphone in front of a wall of sticky notes during a planning session at TD Ameritrade, as colleagues at nearby tables listen"
-        width="833"
-        height="651"
+        src="/images/work/work-tda-planning-session.webp"
+        alt="Erin speaking into a microphone in front of a wall of sticky notes during a TD Ameritrade planning session, with colleagues listening"
+        width="824"
+        height="535"
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -105,8 +104,10 @@ const sections = [
     color: var(--ink);
   }
 
+  /* Never shown wider than the photo's own pixels. */
   .intro-photo {
     margin-top: var(--space-32);
+    max-width: 824px;
   }
 
   .intro-photo img {

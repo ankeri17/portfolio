@@ -48,7 +48,7 @@ const timeline = [
   {
     years: '2021 to 2025',
     title: 'Principal consultant',
-    org: 'Project 3 Consulting',
+    org: 'Project 3 Consulting (now part of Northern)',
     alongside: 'Consulting',
     note: 'Program and project management, agile and digital transformation, marketing technology, web development, and process improvement. Engagements included enterprise agile coaching for a digital marketing technology program at Bayer Crop Science.',
   },
@@ -343,6 +343,17 @@ const quotes = testimonialsFor('about');
         Psychology and Sociology.
       </li>
     </ul>
+    <figure class="community-photo education-photo">
+      <img
+        src="/images/work/umd-alum-testudo.webp"
+        alt="Erin flexing beside a cutout of Testudo, the University of Maryland mascot, wearing a shirt that reads &quot;Ask me about real user consent validation and the great state of Maryland&quot;"
+        width="540"
+        height="675"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>University of Maryland alum.</figcaption>
+    </figure>
   </section>
 
   <section class="band wrap" aria-labelledby="community-heading">
@@ -608,10 +619,15 @@ const quotes = testimonialsFor('about');
     font-weight: 600;
   }
 
-  /* MeasureCamp DC photo: same treatment as the case study photos. */
+  /* MeasureCamp DC and UMD photos: same treatment as the case study
+     photos. The UMD photo in Education is kept small. */
   .community-photo {
     margin-top: var(--space-32);
     max-width: 560px;
+  }
+
+  .education-photo {
+    max-width: 320px;
   }
 
   .community-photo img {

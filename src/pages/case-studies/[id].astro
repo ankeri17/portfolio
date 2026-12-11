@@ -9,8 +9,8 @@ import { testimonialsFor } from '../../data/testimonials';
 // markdown body carries the five sections (Overview, Challenge, My role,
 // Approach, Outcome, or the headings that fit the story) as h2 headings;
 // this template adds the header, the facts block, the lead media, and the
-// highlight. Lead media is `detailImage`, else `image`, else the dark
-// testimonial panel. Photos are unframed; screenshots and composites get
+// highlight. Lead media is `detailImage`, else `image`; a `testimonial`
+// shows as the dark panel, after the lead image when there is one. Photos are unframed; screenshots and composites get
 // the hairline frame and never show wider than their own pixels.
 
 export async function getStaticPaths() {
@@ -100,14 +100,16 @@ const facts = [
         </div>
         {lead.caption && <figcaption>{lead.caption}</figcaption>}
       </figure>
-    ) : d.testimonial ? (
+    ) : null}
+
+    {d.testimonial && (
       <figure class="testimonial">
         <blockquote>
           <p>&ldquo;{d.testimonial.detailQuote ?? d.testimonial.quote}&rdquo;</p>
         </blockquote>
         <figcaption>{d.testimonial.attribution}</figcaption>
       </figure>
-    ) : null}
+    )}
 
     <div class="grid">
       <div class="col-text">

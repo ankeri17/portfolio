@@ -8,9 +8,16 @@ years: '2012 to 2016'
 status: 'complete'
 summary: 'Led client services and project delivery for a small technical services company, then stepped into executive leadership after a 2014 restructuring and served as executive vice president.'
 highlight: 'Clients included Marvel, the NBA, NBCUniversal, YouTube, Turner Sports, Google, and Wyndham Worldwide.'
-# No image: Gloto is represented by a live-text testimonial, never an
-# illustration or a reconstructed logo. Quotes are verbatim, role-only
-# excerpts, published with Erin's permission (December 2026).
+image: '/images/work/gloto-booth.webp'
+imageAlt: 'Erin standing beside a Gloto banner at an event'
+imageWidth: 512
+imageHeight: 341
+imageType: 'photo'
+imageCaption: 'Representing Gloto.'
+# The photo is the card image and the case study lead. On the case study the
+# VP of Engineering quote follows it as a live-text panel. Quotes are
+# verbatim, role-only excerpts, published with Erin's permission
+# (December 2026).
 testimonial:
   quote: 'Erin is a top-notch communicator and organizer'
   detailQuote: 'Erin clearly defined employee responsibilities and spearheaded a positive cultural shift that resulted in employees taking personal ownership of the projects they worked.'

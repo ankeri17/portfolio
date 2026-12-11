@@ -44,6 +44,11 @@ As part of the founding team, I helped launch the company's first website and it
 
 Some of that work was hands-on and specific. I built pitch decks and market-sizing models, wrote sales enablement materials, and developed an AI-powered thought leadership engine that turned the team's expertise into a steady stream of published content.
 
+<figure class="photo" style="max-width: 686px">
+<img src="/images/work/minneanalytics-2025-sentinel.webp" alt="Erin at the MinneAnalytics 2025 conference, standing beside a sponsor banner" width="686" height="858" loading="lazy" decoding="async">
+<figcaption>At MinneAnalytics 2025, representing Sentinel Insights.</figcaption>
+</figure>
+
 ## Outcome
 
 Over five years, I helped Sentinel move from its earliest stage to an established enterprise-focused SaaS business. The experience strengthened my ability to build functions from the ground up, lead across organizational boundaries, and balance strategic planning with hands-on execution.
