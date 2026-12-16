@@ -16,7 +16,7 @@ Source: brand.umd.edu/colors and designsystem.umd.edu/foundation/color. The UMD 
 
 | Token | Hex | Use |
 |---|---|---|
-| `--red` | `#E21833` | Maryland Red. Links, active nav, small labels, section numbers, focus ring, primary button fill. Never large fills. |
+| `--red` | `#E21833` | Maryland Red. Links, active nav, small labels, focus ring, primary button fill. Never large fills. |
 | `--red-dark` | `#B3122A` | Hover/pressed state for red (derived shade). |
 | `--gold` | `#FFD200` | Maryland Gold. Only on dark bands: rules, tick marks, highlighted numerals, button text on dark. **Never on white** (fails contrast). |
 | `--black` | `#000000` | Display headings. |
@@ -86,9 +86,8 @@ Max line length for body: 66ch. Headlines are left-aligned. Nothing is centered 
 
 These make it recognizably hers. Keep them consistent on every page.
 
-1. **Numbered sections.** Each H2 on Home gets a red tabular numeral eyebrow: `01`, `02`, `03`. On dark bands the numeral is gold.
-2. **The connector rule.** A 2px horizontal rule that runs from the left margin and ends in a small 8px filled circle (a node). Red on light, gold on dark. Sits above every H2. It ties back to her throughline (the connector between people and teams). Use it only above H2s, nowhere else.
-3. **Plain-spoken stat row.** A row of 3 or 4 large numerals with one-line labels, set on a dark band, gold numerals. This replaces the "How I work" list on Home. Facts only, from the list in §9.
+1. **The connector rule.** A 2px horizontal rule that runs from the left margin and ends in a small 8px filled circle (a node). Red on light, gold on dark. Sits above every H2. It ties back to her throughline (the connector between people and teams). Use it only above H2s, nowhere else.
+2. **Plain-spoken stat row.** A row of 3 or 4 large numerals with one-line labels, set on a dark band, gold numerals. This replaces the "How I work" list on Home. Facts only, from the list in §9.
 
 Do not add: icon sets, emoji, paint-stripe accents, three-word captions on images, pill badges, floating blobs, gradient text.
 
@@ -150,14 +149,14 @@ Rule: no gold suns anywhere. Max one art piece visible per screen.
 
 ### Home
 
-1. **Hero (dark band, `#242424`).** Left: gold `01` eyebrow is not needed here; instead eyebrow "Program and operations leader, Columbia, Maryland". Headline built from her own throughline, e.g. "I get people with different goals speaking the same language." (Erin to finalize wording.) One line of support: 20 years across enterprise tech, startups, and small business. Buttons: gold primary "See the work", text link "Get in touch →". Right: headshot.
+1. **Hero (dark band, `#242424`).** Left: eyebrow "Program and operations leader, Columbia, Maryland". Headline and support line: the approved hero copy in `BRAND.md` §2 (December 2026). Buttons: gold primary "See the work", text link "Get in touch →". Right: headshot.
 2. **Stat row (light band `#F4F4F4`, or keep on dark directly under hero).** Facts only, confirm each before shipping:
-   - `20+` years leading programs and operations
-   - `100+` sites brought under tag and consent governance (MEDAL)
-   - `1st` employee at Sentinel Insights, later EVP
-   - `2007` year ShopHappens launched, still running
-3. **`02` Selected work (white).** Three work entries in this order: Sentinel Insights (2021 to 2026), MEDAL at TD Ameritrade/Schwab (2018 to 2021), Hello Again Properties (screenshot). Titles name the real thing. Link "All the work →".
-4. **`03` How I work (white).** Replace the four-virtue list with one short story (5 to 7 sentences, Erin's draft, not AI's) about a stalled project and what she did. Optional pull quote from a colleague if she has a real one with permission.
+   - `100+` digital properties brought under tag and consent governance at TD Ameritrade
+   - `1st` employee at Sentinel Insights, later executive vice president
+   - `14` agile pods supported at Humana, four of them from launch
+   - `3` sites and apps built or rebuilt with AI, including this one
+3. **Selected work (white).** Three work entries in this order: Sentinel Insights (2021 to 2026), MEDAL at TD Ameritrade/Schwab (2018 to 2021), Hello Again Properties (screenshot). Titles name the real thing. Link "All the work →".
+4. **How I work (white).** Replace the four-virtue list with one short story (5 to 7 sentences, Erin's draft, not AI's) about a stalled project and what she did. Optional pull quote from a colleague if she has a real one with permission.
 5. **Closing (dark band).** One sentence, gold primary button "Start a conversation".
 
 Remove from Home: the two "What I do" service cards.
@@ -224,7 +223,7 @@ Never use: Sentinel's product UI or client data, anything from Red Hat, anything
 - [ ] Replace the "How I work" four-item list with the stat row and one short story.
 - [ ] Reorder selected work: Sentinel, MEDAL, Hello Again.
 - [ ] Switch work entries from boxed cards to the offset row component (§7).
-- [ ] Add numbered section eyebrows and the connector rule (§6).
+- [ ] Add the connector rule (§6). No numbered section eyebrows.
 - [ ] Left-align everything except the copyright line.
 
 **P3: copy**

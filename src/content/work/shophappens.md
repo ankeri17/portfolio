@@ -1,5 +1,5 @@
 ---
-title: 'ShopHappens: a consumer education site since 2007'
+title: 'ShopHappens: an independent consumer education site'
 category: 'websites'
 kind: 'Independent publishing and digital product development'
 organization: 'ShopHappens.com'
@@ -7,8 +7,8 @@ role: 'Founder and operator'
 years: 'Since 2007'
 status: 'complete'
 link: 'https://shophappens.com'
-summary: 'An independent consumer education platform I''ve built and run since 2007, helping shoppers make more informed purchasing decisions. It combines editorial strategy, consumer advocacy, brand development, and website design, and was recently moved off WordPress with a refreshed identity and a more flexible technical foundation.'
-highlight: 'Nearly two decades of owning and running an independent online business.'
+summary: 'An independent consumer education site I own and run, helping shoppers make more informed purchasing decisions. In 2026 I moved it off WordPress to a custom static site built with Claude Code, with a refreshed identity and a clearer content architecture.'
+highlight: 'Strategy, writing, design, and maintenance, all run by one person.'
 focus: 'Digital product development, website modernization, editorial strategy, brand identity, content architecture, AI-assisted development.'
 image: '/images/work/shophappens-website.webp'
 imageAlt: 'ShopHappens featured article about retailer tracking.'
@@ -17,9 +17,6 @@ imageHeight: 818
 imageType: 'screenshot'
 order: 2
 featured: false
-stat:
-  value: '2007'
-  label: 'year ShopHappens launched; still running'
 ---
 
 ## Overview
@@ -28,7 +25,7 @@ ShopHappens is an independent consumer education and information-sharing site I 
 
 ## Challenge
 
-Running an independent online publication for nearly two decades means the ground keeps moving. Affiliate programs, search, social platforms, web technology, and shopping habits have all changed several times over, and the site has had to change with them.
+The ground keeps moving under an independent publication. Affiliate programs, search, social platforms, web technology, and shopping habits all change, and the site has to change with them.
 
 ## My role
 
@@ -40,4 +37,4 @@ I treat it the way I treat any operation: keep the structure simple enough to ma
 
 ## Outcome
 
-A long-running independent digital venture that I have owned and operated end to end since 2007, and a practical education in online publishing, affiliate marketing, and keeping a website alive through years of change.
+An independent site I own and operate end to end, now on a custom build that's simple enough to maintain alone.

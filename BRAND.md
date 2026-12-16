@@ -28,7 +28,7 @@ LinkedIn holds a chronological list of jobs in a format someone else controls. T
 
 ## 2. Positioning
 
-**Primary positioning (October 2026 content brief):** an experienced leader who brings clarity, structure, sound judgment, and practical execution to complex organizations and initiatives. Technical program and operations leadership, startup executive leadership, more than 20 years of experience.
+**Primary positioning (October 2026 content brief):** an experienced leader who brings clarity, structure, sound judgment, and practical execution to complex organizations and initiatives. Technical program and operations leadership, startup executive leadership.
 
 **Secondary positioning:** a versatile digital practitioner who also designs websites, manages marketing initiatives, and builds independent businesses.
 
@@ -36,11 +36,13 @@ LinkedIn holds a chronological list of jobs in a format someone else controls. T
 
 **Verified background.** Titles and dates on the site come from Erin's October 2026 content brief. Red Hat (July 2026 to present), Sentinel Insights EVP and founding team (July 2021 to June 2026), Project 3 Consulting (August 2021 to March 2025), Humana (January 2024 to April 2025), Charles Schwab (June to August 2021), TD Ameritrade (July 2018 to June 2021), Oracle (July 2017 to July 2018), Gloto (January 2012 to June 2016, two roles), Inside Out Home Inspector (January 2017 to September 2024). Change these only with a new source from Erin.
 
-**Hero copy (approved by Erin, November 2026):**
+**Hero copy (approved by Erin, December 2026):**
 
-> Twenty years translating between teams that don't think alike.
+> Most teams want the same thing. They just need a translator.
 >
-> Enterprise technology, startups, and small business.
+> I'm a technical program manager at Red Hat, working on web platforms, tag management, and AI adoption. I also build websites for small businesses.
+
+The November headline, "Twenty years translating between teams that don't think alike," is retired.
 
 The October headline, "Making complex work easier to move forward," is retired.
 
@@ -77,6 +79,7 @@ Direct, warm, understated. She writes like a person talking, not a brand.
 - Active voice, verb first. "Start a project," not "Project inquiry."
 - Specific beats clever. Concrete outcomes beat adjectives.
 - No "click here." Link text names the destination.
+- Don't lead with tenure. No year counts for the whole career, no "throughout my career." Lead with current work. Dates belong in the timeline and case studies.
 
 **Length:** short paragraphs, two to four sentences. No walls of text. If a section needs more than four paragraphs, it probably needs a subhead or a cut.
 

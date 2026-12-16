@@ -92,17 +92,17 @@ const timeline = [
     years: '2012 to 2016',
     title: 'Director of client services, then executive vice president',
     org: 'Gloto',
-    note: 'Director of client services and project manager from January 2012, then executive vice president and operations manager from May 2014. Custom web and mobile products for national brands.',
+    note: 'Started in client services and project management, then ran operations as executive vice president. Custom web and mobile products for national brands.',
     link: '/case-studies/gloto/',
   },
   {
-    years: '2006 to 2011',
+    years: 'Earlier',
     title: 'Technical writing, training, and publications',
     org: 'Raytheon Solipsys, then Xerox/ACS',
-    note: 'Senior technical writer, editor, and trainer at Raytheon Solipsys from July 2006 to March 2011, then publications specialist at Xerox/ACS. Before that, customer support and operations roles at Verizon Business and Capital One.',
+    note: 'Senior technical writer, editor, and trainer at Raytheon Solipsys, then publications specialist at Xerox/ACS.',
   },
   {
-    years: '2007 to present',
+    years: 'Ongoing',
     title: 'Founder and operator',
     org: 'ShopHappens.com',
     alongside: 'Independent',
@@ -141,7 +141,7 @@ const community = [
       {
         org: 'University of Maryland',
         role: 'Mentor',
-        body: 'Sharing professional experience and guidance with emerging talent.',
+        body: 'Sharing professional experience and career guidance.',
       },
       {
         org: 'Realty Connect',
@@ -203,17 +203,16 @@ const quotes = testimonialsFor('about');
 
 <Base
   title="About Erin Ankeny | Experience & Approach"
-  description="Learn about Erin Ankeny's experience in enterprise program management, startup executive leadership, agile transformation, and digital business."
+  description="Erin Ankeny is a technical program manager at Red Hat and the former executive vice president and first employee of a SaaS startup. Experience, approach, and work with AI."
 >
   <header class="wrap grid page-intro">
     <div class="intro-text">
       <h1>About</h1>
       <p class="lede">
-        I've spent more than 20 years working at the intersection of
-        technology, business, and people. My career has taken me from
-        technical writing to enterprise program management and executive
-        startup leadership, with a consistent focus on making complex work
-        understandable and manageable.
+        I make complex work understandable and manageable. I've done it as a
+        technical writer, an enterprise program manager, and a startup
+        executive, and I'm doing it now as a technical program manager at
+        Red Hat.
       </p>
     </div>
     <nav class="on-page" aria-label="On this page">
@@ -221,10 +220,10 @@ const quotes = testimonialsFor('about');
       <ul>
         <li><a href="#intro-heading">What I do</a></li>
         <li><a href="#approach-heading">Approach</a></li>
+        <li><a href="#ai-heading">Working with AI</a></li>
         <li><a href="#experience-heading">Experience</a></li>
         <li><a href="#education-heading">Education</a></li>
         <li><a href="#community-heading">Community</a></li>
-        <li><a href="#ai-heading">Technology and AI</a></li>
         {quotes.length > 0 && <li><a href="#colleagues-heading">What colleagues say</a></li>}
       </ul>
     </nav>
@@ -240,25 +239,24 @@ const quotes = testimonialsFor('about');
           always obvious.
         </p>
         <p>
-          I've coordinated enterprise MarTech initiatives through a major
-          corporate merger, helped build a SaaS startup as its first employee,
-          supported organizational transformation through agile coaching, and
-          led client services and operations for a technology startup working
-          with national brands.
+          At Red Hat, I support the web platform and tag management teams in
+          the marketing organization and help measure AI adoption. Before
+          that, I helped build a SaaS startup as its first employee, coached
+          marketing teams at Humana, and coordinated MarTech delivery through
+          the TD Ameritrade and Schwab merger.
         </p>
         <p>
-          Those experiences have shaped how I work. I connect the broader
-          business context to the practical decisions teams make every day. I
-          help people understand what matters, establish ownership, and build
-          the structure needed to deliver.
+          I connect the business context to the decisions teams make every
+          day, so people know what matters, who owns it, and what happens
+          next.
         </p>
         <p>
           I also design websites and support marketing for small businesses.
-          Having managed marketing for a family-owned home inspection company
-          and worked in real estate since 2016, including{' '}
+          I ran marketing for a family-owned home inspection company, and I
+          handle{' '}
           <a href="https://realtyconnect.net/site/erin-ankeny/">relocation referrals</a>{' '}
-          today, I understand many of the practical challenges small business
-          owners face.
+          in real estate, so I know the practical problems small business
+          owners deal with.
         </p>
       </div>
     </div>
@@ -285,6 +283,35 @@ const quotes = testimonialsFor('about');
       </blockquote>
       <figcaption>Product owner, Humana</figcaption>
     </figure>
+  </section>
+
+  <section class="band wrap" aria-labelledby="ai-heading">
+    <SectionHead id="ai-heading" title="How I work with AI" />
+    <div class="grid">
+      <div class="col-text prose">
+        <p>
+          I work with AI every day, primarily Claude and ChatGPT. I set the
+          direction, make the decisions, and own the result. The tools do the
+          work I assign. Three projects I've built this way:
+        </p>
+        <p>
+          <strong>This site.</strong> I provided the guidance for the brief
+          and brand guide, directed every build step, and edited every line.
+          AI designed and built the site.
+        </p>
+        <p>
+          <strong><a href="https://watercooler-arcade.lovable.app">The Watercooler Arcade</a>.</strong>{' '}
+          Team-bonding games for remote teams, built with Lovable as part of
+          SheBuilds. It was inspired by the engagement activities I ran in 2020,
+          when my team went remote.
+        </p>
+        <p>
+          <strong><a href="https://shophappens.com">ShopHappens</a>.</strong>{' '}
+          My consumer education site, which I moved off WordPress to a fully
+          custom static site with Claude Code.
+        </p>
+      </div>
+    </div>
   </section>
 
   <section class="band wrap" aria-labelledby="experience-heading">
@@ -360,9 +387,7 @@ const quotes = testimonialsFor('about');
     <SectionHead id="community-heading" title="Community and mentorship" />
     <div class="grid">
       <p class="col-text">
-        I believe in sharing what I've learned, creating opportunities for
-        others, and contributing to communities where people can connect,
-        grow, and succeed.
+        Groups I've led, events I've helped build, and people I mentor.
       </p>
     </div>
     <figure class="community-photo">
@@ -430,40 +455,6 @@ const quotes = testimonialsFor('about');
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class="band wrap" aria-labelledby="ai-heading">
-    <SectionHead id="ai-heading" title="Technology and AI" />
-    <div class="grid">
-      <div class="col-text prose">
-        <p>
-          I've worked alongside technical teams throughout my career,
-          translating complex requirements into plans, documentation,
-          decisions, and experiences that people can use.
-        </p>
-        <p>
-          I work with AI every day, primarily Claude and ChatGPT. I set the
-          direction, make the decisions, and own the result. The tools do the
-          work I assign. Three projects I've built this way:
-        </p>
-        <p>
-          <strong>This site.</strong> I provided the guidance for the brief
-          and brand guide, directed every build step, and edited every line.
-          AI designed and built the site.
-        </p>
-        <p>
-          <strong><a href="https://watercooler-arcade.lovable.app">The Watercooler Arcade</a>.</strong>{' '}
-          Team-bonding games for remote teams, built with Lovable as part of
-          SheBuilds. It was inspired by the engagement activities I ran in 2020,
-          when my team went remote.
-        </p>
-        <p>
-          <strong><a href="https://shophappens.com">ShopHappens</a>.</strong>{' '}
-          The consumer education site I've run since 2007, which was moved off of
-          WordPress to a fully custom static site with Claude Code.
-        </p>
-      </div>
     </div>
   </section>
 

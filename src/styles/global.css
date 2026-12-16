@@ -115,8 +115,8 @@ small,
   font-variant-numeric: tabular-nums;
 }
 
-/* Eyebrow label: small uppercase line above a heading. The numbered
-   section eyebrow (01, 02, 03) uses .eyebrow-num, red on light and gold on
+/* Eyebrow label: small uppercase line above a heading. The numeric
+   eyebrow on the 404 page uses .eyebrow-num, red on light and gold on
    dark bands. */
 
 .eyebrow {

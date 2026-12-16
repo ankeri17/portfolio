@@ -51,4 +51,4 @@ Some of that work was hands-on and specific. I built pitch decks and market-sizi
 
 ## Outcome
 
-Over five years, I helped Sentinel move from its earliest stage to an established enterprise-focused SaaS business. The experience strengthened my ability to build functions from the ground up, lead across organizational boundaries, and balance strategic planning with hands-on execution.
+Over five years, I helped Sentinel move from its earliest stage to an established enterprise-focused SaaS business. Along the way I built its product operations framework and its customer success function.
